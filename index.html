@@ -1,19 +1,358 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suno 音樂靈感工作室</title><style>:root{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;color-scheme:dark;--bg:#0c1120;--panel:#172034;--line:#34415b;--text:#f3f5ff;--muted:#aebbd2;--accent:#a38cff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#282149,transparent 42%),var(--bg);color:var(--text)}main{max-width:1100px;margin:auto;padding:32px 18px 70px}header{margin-bottom:24px}h1{font-size:clamp(27px,5vw,43px);margin:6px 0}p{color:var(--muted);line-height:1.7}.pill{display:inline-block;border:1px solid #6256a1;border-radius:20px;padding:6px 12px;color:#d6cbff;font-size:13px}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}h2{font-size:19px;margin:0 0 16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:#dce4f8;font-size:14px;margin-bottom:7px}select,textarea,input{width:100%;border:1px solid #485675;background:#0f182a;color:#fff;border-radius:10px;padding:11px;font:inherit}textarea{min-height:95px;resize:vertical}.wide{grid-column:1/-1}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button,a.button{background:var(--accent);color:#141023;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font:inherit}button.secondary,a.button.secondary{background:#293650;color:#e8eaff;border:1px solid #53607d}button:hover,a.button:hover{filter:brightness(1.13)}.result{background:#0e1628;border:1px solid #394760;padding:16px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;min-height:120px}.muted{font-size:13px;color:var(--muted)}.checks{display:flex;flex-wrap:wrap;gap:10px}.checks label{border:1px solid #43516d;border-radius:8px;padding:8px;margin:0;cursor:pointer}.checks input{width:auto;margin-right:6px;accent-color:#a38cff}.saved{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid #35435b;padding:10px 0}.saved button{padding:7px 10px;font-size:13px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e4dcff;color:#171126;padding:12px 20px;border-radius:10px;display:none;box-shadow:0 8px 30px #0008}.hint{border-left:3px solid #a38cff;padding-left:12px}footer{margin-top:20px;color:var(--muted);font-size:13px}@media(max-width:800px){.layout{grid-template-columns:1fr}}@media(max-width:500px){main{padding:18px 12px 55px}.fields{grid-template-columns:1fr}.panel{padding:16px}select{font-size:16px;min-height:44px}.buttons button{min-height:44px}}</style></head><body><main><header><span class="pill">♫ iPhone / Mac 適用 · 離線可用 · 繁體中文</span><h1>Suno 音樂靈感工作室</h1><p>用中文選擇音樂元素，一鍵組合英文 Style Prompt。可收藏常用設定、隨機取得靈感，並複製到 Suno AI。</p></header><div class="layout"><section class="panel"><h2>🎛️ 音樂設定</h2><div class="fields" id="fields"><div><label for="genre">音樂風格</label><select id="genre"><option value="cinematic neoclassical">電影感新古典</option><option value="Japanese ambient">日系氛圍</option><option value="acoustic folk">木吉他民謠</option><option value="modern classical">現代古典</option><option value="lo-fi chillhop">Lo-fi 放鬆節拍</option><option value="jazz">爵士</option><option value="bossa nova">巴薩諾瓦</option><option value="orchestral soundtrack">管弦電影配樂</option><option value="ambient electronic">電子氛圍</option><option value="indie pop">獨立流行</option><option value="post-rock">後搖滾</option><option value="new age">新世紀音樂</option><option value="city pop">城市流行</option><option value="minimalist piano">極簡鋼琴</option></select></div><div><label for="mood">音樂情緒</label><select id="mood"><option value="warm and peaceful">溫暖平靜</option><option value="bright and uplifting">明亮輕快</option><option value="nostalgic and bittersweet">懷舊微苦</option><option value="melancholic and introspective">憂傷內省</option><option value="dreamy and ethereal">夢幻空靈</option><option value="romantic and tender">浪漫柔和</option><option value="hopeful and inspiring">充滿希望</option><option value="mysterious and atmospheric">神祕氛圍</option><option value="playful and cheerful">俏皮歡樂</option><option value="deeply emotional">深刻感性</option></select></div><div><label for="scene">使用情境</label><select id="scene"><option value="a quiet evening alone">夜晚獨處</option><option value="a scenic travel film">旅行影片</option><option value="a peaceful morning cafe">早晨咖啡館</option><option value="a nostalgic photo slideshow">旅行攝影回顧</option><option value="a rainy night in Kyoto">京都雨夜</option><option value="a slow walk through an old Japanese town">日本老街散步</option><option value="a beautiful sunrise">清晨日出</option><option value="a relaxing study session">讀書工作</option><option value="a cinematic nature documentary">自然風景紀錄片</option><option value="a peaceful train journey">悠閒火車旅行</option></select></div><div><label for="lead">主要樂器</label><select id="lead"><option value="expressive grand piano">抒情平台鋼琴</option><option value="delicate felt piano">柔和毛氈鋼琴</option><option value="fingerstyle acoustic guitar">指彈木吉他</option><option value="warm cello">溫暖大提琴</option><option value="solo violin">獨奏小提琴</option><option value="nylon-string guitar">尼龍弦吉他</option><option value="electric piano">電鋼琴</option><option value="flute">長笛</option><option value="saxophone">薩克斯風</option><option value="synthesizer">合成器</option></select></div><div><label for="support">搭配樂器</label><select id="support"><option value="gentle cello and soft strings">大提琴與柔和弦樂</option><option value="acoustic guitar and subtle strings">木吉他與輕柔弦樂</option><option value="warm string ensemble">溫暖弦樂合奏</option><option value="delicate piano accompaniment">鋼琴伴奏</option><option value="soft ambient pads">柔和氛圍合成器</option><option value="light brushed drums">輕柔刷奏鼓</option><option value="subtle percussion">輕微打擊樂</option><option value="gentle flute">柔和長笛</option><option value="none">無搭配樂器</option></select></div><div><label for="tempo">節奏速度</label><select id="tempo"><option value="slow, 65 BPM">慢速 65 BPM</option><option value="relaxed, 80 BPM">舒緩 80 BPM</option><option value="moderate, 95 BPM">中速 95 BPM</option><option value="light and flowing, 110 BPM">輕快 110 BPM</option><option value="upbeat, 125 BPM">活潑 125 BPM</option><option value="energetic, 140 BPM">快速 140 BPM</option></select></div><div><label for="duration">音樂長度</label><select id="duration"><option value="approximately 1 minute long">1 分鐘</option><option value="approximately 3 minutes long">3 分鐘</option><option value="approximately 5 minutes long">5 分鐘</option></select></div><div><label for="arrangement">編曲與旋律</label><select id="arrangement"><option value="a memorable flowing melody with gradual emotional development">流暢好記、情感逐漸堆疊</option><option value="a simple repeating melodic motif with subtle variations">簡單重複主題與細膩變奏</option><option value="delicate melodies with spacious pauses">細膩旋律與留白</option><option value="a gentle build toward an emotional climax">漸進堆疊至情感高潮</option><option value="light rhythmic movement and playful melodic phrases">輕盈律動與活潑旋律</option><option value="minimal arrangement with intimate dynamics">極簡編曲與細膩力度</option></select></div><div><label for="production">錄音音色</label><select id="production"><option value="warm natural acoustic sound, intimate recording">溫暖自然、近距離錄音</option><option value="clean studio sound, balanced mix">乾淨錄音室音質</option><option value="spacious cinematic reverb, wide stereo image">寬廣電影感殘響</option><option value="vintage analog warmth, soft texture">復古類比溫暖感</option><option value="delicate dynamics, detailed high-fidelity sound">細膩動態與高解析音質</option></select></div></div><div style="margin-top:16px"><label>人聲設定</label><select id="voice"><option value="Instrumental only, no vocals, no singing, no spoken words">純音樂・不要人聲</option><option value="Soft expressive female vocals">柔和女聲</option><option value="Warm expressive male vocals">溫暖男聲</option><option value="Dreamy airy vocal harmonies">空靈和聲</option></select></div><div style="margin-top:16px"><label>排除元素（可複選）</label><div id="exclusions" class="checks"><label><input type="checkbox" value="harsh distortion" checked>刺耳失真</label><label><input type="checkbox" value="aggressive drums" checked>強烈鼓聲</label><label><input type="checkbox" value="heavy bass">重低音</label><label><input type="checkbox" value="electronic beats">電子節拍</label><label><input type="checkbox" value="abrupt transitions">突然轉場</label><label><input type="checkbox" value="vocal chops">人聲切片</label></div></div><div style="margin-top:16px"><label for="extra">補充描述（可選，英文）</label><textarea id="extra" placeholder="例如：gentle arpeggios, emotional cello solo, no percussion"></textarea></div><div class="buttons"><button id="generate">✨ 產生提示詞</button><button id="random" class="secondary">🎲 隨機靈感</button><button id="reset" class="secondary">↺ 恢復預設</button></div></section><section class="panel"><h2>📝 英文提示詞</h2><div id="output" class="result" aria-live="polite">選擇音樂設定後，按下「產生提示詞」。如果按鈕沒有反應，可能正在使用 iPhone「檔案」預覽器；請將檔案放到可執行 JavaScript 的瀏覽器環境（例如網頁主機）開啟。</div><div class="buttons"><button id="copy">複製 Style Prompt</button><button id="save" class="secondary">☆ 收藏設定</button></div><h2 style="margin-top:26px">🚫 Exclude 排除提示詞</h2><div id="excludeOutput" class="result" style="min-height:55px">exclude: harsh distortion, aggressive drums</div><div class="buttons"><button id="copyExclude" class="secondary">複製排除詞</button><a class="button secondary" href="https://suno.com/create" target="_blank" rel="noopener">開啟 Suno ↗</a></div><h2 style="margin-top:28px">⭐ 我的收藏</h2><div class="fields"><div><label for="presetName">收藏名稱</label><input id="presetName" placeholder="例如：京都夜晚鋼琴"></div><div><label for="preset">快速套用範例</label><select id="preset"><option value="">選擇範例</option><option value="night">夜晚獨處鋼琴</option><option value="travel">輕快旅行背景音樂</option><option value="kyoto">京都雨夜氛圍</option><option value="cafe">晨間咖啡館爵士</option></select></div></div><div id="savedList" class="muted" style="margin-top:14px"></div><p class="hint muted">操作方式：在 Suno 的 Custom 模式，把英文提示詞貼到 Style of Music。若要純音樂，也請啟用 Instrumental，Lyrics 留空。排除詞可貼入 Exclude 欄位（若介面提供）。提示詞是方向描述，實際生成結果仍有隨機性。</p></section></div><footer>資料只儲存在目前瀏覽器的 localStorage，不會上傳伺服器。清除瀏覽器資料可能移除收藏。此工具為獨立製作，非 Suno 官方產品。</footer></main><div id="toast" class="toast" role="status"></div><script>
-(function(){
-'use strict';
-function el(id){return document.getElementById(id)}
-var ids=['genre','mood','scene','lead','support','tempo','duration','arrangement','production'];
-var storageKey='suno-studio-favorites', favorites=[];
-try{favorites=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(favorites))favorites=[]}catch(e){favorites=[]}
-function selected(){var s={};ids.forEach(function(id){s[id]=el(id).value});s.voice=el('voice').value;s.extra=el('extra').value;s.exclude=[];var boxes=document.querySelectorAll('#exclusions input');for(var i=0;i<boxes.length;i++)if(boxes[i].checked)s.exclude.push(boxes[i].value);return s}
-function generate(){var s=selected();var parts=[s.genre,s.lead,s.support==='none'?'solo-focused arrangement':s.support,s.mood,s.tempo,s.duration,s.arrangement,'evoking '+s.scene,s.production,s.voice,s.extra.trim()];el('output').textContent=parts.filter(function(x){return !!x}).join(', ')+'.';el('excludeOutput').textContent='exclude: '+(s.exclude.join(', ')||'none');return true}
-function notify(t){var n=el('toast');n.textContent=t;n.style.display='block';setTimeout(function(){n.style.display='none'},2300)}
-function copy(t){var box=document.createElement('textarea');box.value=t;box.setAttribute('readonly','');box.style.position='fixed';box.style.left='0';box.style.top='0';box.style.opacity='0';document.body.appendChild(box);box.focus();box.select();box.setSelectionRange(0,box.value.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(box);if(ok){notify('已複製')}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){notify('已複製')},function(){notify('請長按提示詞並選擇複製')})}else notify('請長按提示詞並選擇複製')}
-function persist(){try{localStorage.setItem(storageKey,JSON.stringify(favorites))}catch(e){notify('此環境無法儲存收藏')}}
-function apply(s){ids.forEach(function(id){if(s[id]){var sel=el(id);for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===s[id]){sel.selectedIndex=i;break}}});if(s.voice)el('voice').value=s.voice;el('extra').value=s.extra||'';var boxes=document.querySelectorAll('#exclusions input');for(var i=0;i<boxes.length;i++)boxes[i].checked=(s.exclude||[]).indexOf(boxes[i].value)!==-1;generate()}
-function renderSaved(){var area=el('savedList');area.innerHTML='';if(!favorites.length){area.textContent='尚無收藏。選好設定後，輸入名稱並點選「收藏設定」。';return}favorites.forEach(function(item,i){var row=document.createElement('div');row.className='saved';var name=document.createElement('span');name.textContent=item.name;var actions=document.createElement('div');var load=document.createElement('button');load.textContent='套用';load.className='secondary';load.onclick=function(){apply(item.state);notify('已套用收藏')};var del=document.createElement('button');del.textContent='刪除';del.className='secondary';del.onclick=function(){favorites.splice(i,1);persist();renderSaved()};actions.appendChild(load);actions.appendChild(del);row.appendChild(name);row.appendChild(actions);area.appendChild(row)})}
-var presets={night:{genre:'minimalist piano',lead:'delicate felt piano',support:'gentle cello and soft strings',mood:'warm and peaceful',scene:'a quiet evening alone',tempo:'relaxed, 80 BPM'},travel:{genre:'acoustic folk',lead:'fingerstyle acoustic guitar',support:'acoustic guitar and subtle strings',mood:'bright and uplifting',scene:'a scenic travel film',tempo:'light and flowing, 110 BPM'},kyoto:{genre:'Japanese ambient',lead:'delicate felt piano',support:'soft ambient pads',mood:'nostalgic and bittersweet',scene:'a rainy night in Kyoto',tempo:'slow, 65 BPM'},cafe:{genre:'jazz',lead:'electric piano',support:'light brushed drums',mood:'warm and peaceful',scene:'a peaceful morning cafe',tempo:'moderate, 95 BPM'}};
-function init(){el('generate').onclick=function(){generate();notify('提示詞已產生')};el('random').onclick=function(){ids.forEach(function(id){var s=el(id);s.selectedIndex=Math.floor(Math.random()*s.options.length)});generate();notify('已產生隨機靈感')};el('reset').onclick=function(){ids.forEach(function(id){el(id).selectedIndex=0});el('voice').selectedIndex=0;el('extra').value='';var b=document.querySelectorAll('#exclusions input');for(var i=0;i<b.length;i++)b[i].checked=(b[i].value==='harsh distortion'||b[i].value==='aggressive drums');generate()};el('copy').onclick=function(){copy(el('output').textContent)};el('copyExclude').onclick=function(){copy(el('excludeOutput').textContent)};el('save').onclick=function(){favorites.unshift({name:el('presetName').value.trim()||'未命名設定 '+(favorites.length+1),state:selected()});persist();renderSaved();notify('已收藏設定')};el('preset').onchange=function(){var key=this.value;if(presets[key]){var s=selected();for(var k in presets[key])if(Object.prototype.hasOwnProperty.call(presets[key],k))s[k]=presets[key][k];s.voice='Instrumental only, no vocals, no singing, no spoken words';apply(s)}this.value=''};ids.concat(['voice']).forEach(function(id){el(id).onchange=generate});el('extra').oninput=generate;var b=document.querySelectorAll('#exclusions input');for(var i=0;i<b.length;i++)b[i].onchange=generate;generate();renderSaved()}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suno 純音樂提示詞工作室</title>
+<meta name="claude:search" content="中文選單組合 Suno AI 英文 Style Prompt 的純音樂提示詞產生器。選擇風格、情緒、樂器、調性、拍號與曲式結構，可把中文描述轉成英文、隨機靈感、收藏設定並一鍵複製。淺色介面，像一張混音台與曲目表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安靜、專業的工作台，像錄音室的工作單
+   IDEA: 混音台 + 曲目表（cue sheet）：左邊推桿區選元素，右邊印出可貼上的工作單
+   PICTURE: 右側輸出卡頂端一條會隨 BPM 跳動的電平表
+   COLOUR and TYPE: 白底、深藍主色帶、珊瑚紅強調；Figtree + Noto Sans TC
+   LAYOUT: 頂部深藍標題帶；下方左操作、右固定輸出；窄螢幕上下堆疊 */
+:root{color-scheme:light;--bg:#fff;--soft:#f3f5fa;--ink:#161a2b;--mute:#5a6178;--line:#dfe3ee;--deep:#1a2a63;--acc:#ff5a36;--accsoft:#ffe9e3;--ok:#1f7a4d;--card:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1222;--soft:#161c33;--ink:#eef0f8;--mute:#a4abc3;--line:#2c3556;--deep:#0b1640;--acc:#ff7a5c;--accsoft:#3a2019;--ok:#5fd39a;--card:#141a2f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,'Noto Sans TC',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) clamp(20px,3vw,32px)}
+.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}
+.top p{margin:8px 0 0;color:#c9d2f2;max-width:62ch}
+.tag{display:inline-flex;gap:6px;align-items:center;background:#ffffff1a;border:1px solid #ffffff33;border-radius:99px;padding:6px 12px;font-size:13px;color:#e6ebff;white-space:nowrap}
+</style>
+<header class="top"><div class="in">
+  <div><h1>Suno 純音樂提示詞工作室</h1>
+  <p>用中文挑選音樂元素，組合成英文 Style Prompt、排除詞與曲式結構標籤，複製後貼到 Suno 的 Custom 模式。</p></div>
+  <span class="tag">♪ 純音樂專用 · 進階版</span>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:24px max(4vw,14px) 60px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card+.card{margin-top:16px}
+.card h2{font-size:19px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.card h2 small{font-size:13px;font-weight:500;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label.f{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+select,input[type=text],textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 12px;font-size:16px}
+textarea{min-height:84px;resize:vertical;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:14px;cursor:pointer;background:var(--card);user-select:none}
+.chips input{accent-color:var(--acc);width:16px;height:16px;margin:0}
+.chips label:has(input:checked){border-color:var(--acc);background:var(--accsoft)}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.b{min-height:44px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--acc);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.b.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.b:hover{filter:brightness(1.06)}
+.b[disabled]{opacity:.55;cursor:wait}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.range{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.range input{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px}
+.range output{font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<main class="wrap">
+<div>
+  <section class="card">
+    <h2>中文轉英文 <small id="aiState">離線詞庫模式</small></h2>
+    <label class="f" for="zh">用中文描述你想要的畫面或聲音</label>
+    <textarea id="zh" placeholder="例如：下雨的清晨，溫暖的鋼琴慢慢加入弦樂，有點懷舊，最後漸弱結束"></textarea>
+    <div class="btns">
+      <button class="b" id="trBtn">⇄ 轉成英文</button>
+      <button class="b g" id="trClear">清除</button>
+    </div>
+    <p class="note" id="trNote">譯文會加到下方「補充描述」。可用 Claude 翻譯時會自動使用，否則用內建音樂詞庫逐詞轉換。</p>
+  </section>
+
+  <section class="card">
+    <h2>音樂元素</h2>
+    <div class="grid" id="mainSel"></div>
+  </section>
+
+  <section class="card">
+    <h2>搭配樂器 <small>可複選</small></h2>
+    <div class="chips" id="support"></div>
+  </section>
+
+  <section class="card">
+    <h2>進階設定</h2>
+    <div class="grid" id="advSel"></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="range"><label class="f" for="weird">Weirdness（創意程度）</label><output id="weirdV">40%</output><input type="range" id="weird" min="0" max="100" step="5" value="40"></div>
+      <div class="range"><label class="f" for="infl">Style Influence（風格遵循）</label><output id="inflV">70%</output><input type="range" id="infl" min="0" max="100" step="5" value="70"></div>
+    </div>
+    <p class="note">這兩個數值不會寫進提示詞，請在 Suno 的進階選項（若介面提供）手動調整。</p>
+  </section>
+
+  <section class="card">
+    <h2>排除元素 <small>可複選</small></h2>
+    <div class="chips" id="excl"></div>
+    <label class="f" for="exclMore" style="margin-top:14px">其他排除（中文或英文，逗號分隔）</label>
+    <input type="text" id="exclMore" placeholder="例如：電吉他、觀眾聲、autotune">
+    <div class="btns"><button class="b g" data-tr="exclMore">⇄ 中文轉英文</button></div>
+    <p class="note" id="exclMoreNote">輸入中文後，離開欄位會自動轉成英文；也可以按按鈕轉換。</p>
+  </section>
+
+  <section class="card">
+    <h2>補充描述 <small>中文或英文</small></h2>
+    <textarea id="extra" placeholder="例如：琶音、大提琴獨奏、最後漸弱淡出"></textarea>
+    <div class="btns"><button class="b g" data-tr="extra">⇄ 中文轉英文</button></div>
+    <p class="note" id="extraNote">輸入中文後，離開欄位會自動轉成英文；已經是英文的部分會保留。</p>
+  </section>
+</div>
+
+<style>
+.out{position:sticky;top:16px}
+@media(max-width:900px){.out{position:static}}
+.sheet{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.meter{background:var(--deep);height:96px;padding:16px 18px;display:flex;align-items:end;gap:4px}
+.meter i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#ff8a6e,var(--acc) 40%,#7ea0ff);transform-origin:bottom;animation:pulse var(--beat,0.75s) ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.meta{background:var(--deep);color:#c9d2f2;display:flex;justify-content:space-between;gap:10px;padding:0 18px 12px;font-size:13px;white-space:nowrap}
+.meta b{color:#fff;font-variant-numeric:tabular-nums}
+.blk{padding:16px 18px;border-top:1px solid var(--line)}
+.blk:first-of-type{border-top:0}
+.blk h3{font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.blk h3 span{font-size:12px;font-weight:500;color:var(--mute);white-space:nowrap}
+.res{background:var(--soft);border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:15px}
+.warn{color:var(--acc)}
+.blk .btns{margin-top:10px}
+</style>
+<aside class="out">
+  <div class="sheet">
+    <div class="meter" id="meter" aria-hidden="true"></div>
+    <div class="meta"><span>速度 <b id="mBpm">80 BPM</b></span><span>長度 <b id="mLen">3 分鐘</b></span><span>字數 <b id="mLenC">0</b></span></div>
+    <div class="blk">
+      <h3>Style of Music <span id="cc"></span></h3>
+      <div class="res" id="out" aria-live="polite"></div>
+      <div class="btns"><button class="b" data-copy="out">複製 Style</button><button class="b g" id="rand">🎲 隨機靈感</button><button class="b g" id="reset">↺ 預設</button></div>
+    </div>
+    <div class="blk">
+      <h3>Exclude 排除詞</h3>
+      <div class="res" id="exOut"></div>
+      <div class="btns"><button class="b g" data-copy="exOut">複製排除詞</button></div>
+    </div>
+    <div class="blk">
+      <h3>Lyrics 欄位：曲式結構 <span>純音樂也可用</span></h3>
+      <div class="chips" id="structTpl" style="margin-bottom:10px"></div>
+      <div class="res" id="stOut"></div>
+      <div class="btns"><button class="b g" data-copy="stOut">複製結構</button><a class="b g" href="https://suno.com/create" target="_blank" rel="noopener">開啟 Suno ↗</a></div>
+      <p class="note">若 Lyrics 留空、只開 Instrumental 也可以；貼入結構標籤能讓段落安排更明確，但效果仍有隨機性。</p>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <h2>收藏與範例</h2>
+    <div class="grid">
+      <div><label class="f" for="pname">收藏名稱</label><input type="text" id="pname" placeholder="例如：京都雨夜鋼琴"></div>
+      <div><label class="f" for="preset">快速套用範例</label><select id="preset"></select></div>
+    </div>
+    <div class="btns"><button class="b" id="save">☆ 收藏目前設定</button></div>
+    <div id="favs" style="margin-top:12px"></div>
+  </section>
+</aside>
+</main>
+
+<style>
+.fav{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:10px 0}
+.fav span{overflow-wrap:anywhere}
+.fav div{display:flex;gap:6px;flex:none}
+.fav .b{min-height:38px;padding:6px 12px;font-size:14px}
+.empty{color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{max-width:1240px;margin:auto;padding:0 max(4vw,14px) 40px;color:var(--mute);font-size:13px}
+</style>
+<footer>收藏只存在目前瀏覽器（localStorage），不會上傳。本工具為獨立製作，非 Suno 官方產品。</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const MAIN=[
+ ['genre','音樂風格',[['cinematic neoclassical','電影感新古典'],['Japanese ambient','日系氛圍'],['acoustic folk','木吉他民謠'],['modern classical','現代古典'],['lo-fi chillhop','Lo-fi 放鬆節拍'],['jazz','爵士'],['bossa nova','巴薩諾瓦'],['orchestral soundtrack','管弦電影配樂'],['ambient electronic','電子氛圍'],['indie pop instrumental','獨立流行'],['post-rock','後搖滾'],['new age','新世紀音樂'],['city pop instrumental','城市流行'],['minimalist piano','極簡鋼琴'],['chamber music','室內樂'],['Celtic folk','凱爾特民謠'],['synthwave','合成器浪潮'],['epic trailer music','史詩預告片'],['Chinese traditional fusion','中國風融合']]],
+ ['mood','音樂情緒',[['warm and peaceful','溫暖平靜'],['bright and uplifting','明亮輕快'],['nostalgic and bittersweet','懷舊微苦'],['melancholic and introspective','憂傷內省'],['dreamy and ethereal','夢幻空靈'],['romantic and tender','浪漫柔和'],['hopeful and inspiring','充滿希望'],['mysterious and atmospheric','神祕氛圍'],['playful and cheerful','俏皮歡樂'],['deeply emotional','深刻感性'],['calm and meditative','冥想靜心'],['epic and triumphant','壯闊凱旋']]],
+ ['scene','使用情境',[['a quiet evening alone','夜晚獨處'],['a scenic travel film','旅行影片'],['a peaceful morning cafe','早晨咖啡館'],['a nostalgic photo slideshow','照片回顧'],['a rainy night in Kyoto','京都雨夜'],['a slow walk through an old Japanese town','日本老街散步'],['a beautiful sunrise','清晨日出'],['a relaxing study session','讀書工作'],['a cinematic nature documentary','自然紀錄片'],['a peaceful train journey','悠閒火車旅行'],['a starry night sky','星空夜晚'],['a seaside drive at sunset','夕陽海邊兜風'],['a misty mountain temple','山中霧氣寺廟']]],
+ ['lead','主要樂器',[['expressive grand piano','抒情平台鋼琴'],['delicate felt piano','柔和毛氈鋼琴'],['fingerstyle acoustic guitar','指彈木吉他'],['warm cello','溫暖大提琴'],['solo violin','獨奏小提琴'],['nylon-string guitar','尼龍弦吉他'],['electric piano','電鋼琴'],['flute','長笛'],['saxophone','薩克斯風'],['analog synthesizer','類比合成器'],['harp','豎琴'],['guzheng','古箏'],['erhu','二胡'],['koto','日本箏']]],
+ ['tempo','節奏速度',[['slow, 65 BPM','慢速 65 BPM'],['relaxed, 80 BPM','舒緩 80 BPM'],['moderate, 95 BPM','中速 95 BPM'],['light and flowing, 110 BPM','輕快 110 BPM'],['upbeat, 125 BPM','活潑 125 BPM'],['energetic, 140 BPM','快速 140 BPM']]],
+ ['duration','音樂長度',[['approximately 1 minute long','1 分鐘'],['approximately 2 minutes long','2 分鐘'],['approximately 3 minutes long','3 分鐘'],['approximately 4 minutes long','4 分鐘'],['approximately 5 minutes long','5 分鐘']]],
+ ['arrangement','編曲與旋律',[['a memorable flowing melody with gradual emotional development','流暢好記、情感逐漸堆疊'],['a simple repeating melodic motif with subtle variations','簡單主題與細膩變奏'],['delicate melodies with spacious pauses','細膩旋律與留白'],['a gentle build toward an emotional climax','漸進堆疊至高潮'],['light rhythmic movement and playful melodic phrases','輕盈律動與活潑樂句'],['minimal arrangement with intimate dynamics','極簡編曲與細膩力度']]],
+ ['production','錄音音色',[['warm natural acoustic sound, intimate recording','溫暖自然、近距離錄音'],['clean studio sound, balanced mix','乾淨錄音室音質'],['spacious cinematic reverb, wide stereo image','寬廣電影感殘響'],['vintage analog warmth, soft tape texture','復古類比磁帶感'],['delicate dynamics, detailed high-fidelity sound','細膩動態高解析']]]
+];
+const ADV=[
+ ['key','調性',[['','不指定'],['in C major','C 大調'],['in G major','G 大調'],['in D major','D 大調'],['in F major','F 大調'],['in A minor','A 小調'],['in E minor','E 小調'],['in D minor','D 小調'],['in B minor','B 小調']]],
+ ['meter','拍號',[['','不指定'],['in 4/4 time','4/4 拍'],['in 3/4 waltz time','3/4 圓舞曲'],['in 6/8 time','6/8 拍']]],
+ ['era','年代質感',[['','不指定'],['1970s analog feel','70 年代類比'],['1980s retro vibe','80 年代復古'],['1990s soundtrack style','90 年代配樂'],['modern 2020s production','現代製作']]],
+ ['ending','結尾方式',[['','不指定'],['soft fade-out ending','漸弱淡出'],['clean resolved ending','完整收尾'],['ending on a lingering final chord','餘音和弦結束']]]
+];
+const SUP=[['soft strings','柔和弦樂'],['warm cello','大提琴'],['ambient pads','氛圍合成器'],['delicate piano accompaniment','鋼琴伴奏'],['fingerpicked acoustic guitar','木吉他'],['light brushed drums','刷奏鼓'],['subtle percussion','輕打擊樂'],['gentle flute','長笛'],['harp arpeggios','豎琴琶音'],['upright bass','低音提琴'],['music box','音樂盒'],['field recordings of rain','雨聲環境音']];
+const EXC=[['vocals','人聲',1],['singing','歌唱',1],['spoken words','口白',1],['humming','哼唱',0],['harsh distortion','刺耳失真',1],['aggressive drums','強烈鼓聲',1],['heavy bass','重低音',0],['electronic beats','電子節拍',0],['abrupt transitions','突然轉場',0],['vocal chops','人聲切片',0]];
+const STRUCT={
+ '三段式 A-B-A':['Intro: soft and sparse','Theme A','Theme B: new color','Theme A: fuller return','Outro: fade out','End'],
+ '漸進堆疊':['Intro: single instrument','Build: layers slowly enter','Build-up','Climax: full arrangement','Breakdown: quiet','Outro','End'],
+ 'Lo-fi 循環':['Intro: vinyl crackle','Main Loop','Variation','Main Loop','Outro','End'],
+ '電影配樂':['Intro: atmospheric','Main Theme','Development','Climax: orchestral swell','Resolution','Outro: lingering chord','End'],
+ '不使用':[]
+};
+const PRESETS={
+ night:['夜晚獨處鋼琴',{genre:'minimalist piano',lead:'delicate felt piano',sup:['soft strings','warm cello'],mood:'warm and peaceful',scene:'a quiet evening alone',tempo:'relaxed, 80 BPM',struct:'三段式 A-B-A'}],
+ travel:['輕快旅行配樂',{genre:'acoustic folk',lead:'fingerstyle acoustic guitar',sup:['soft strings','subtle percussion'],mood:'bright and uplifting',scene:'a scenic travel film',tempo:'light and flowing, 110 BPM',struct:'漸進堆疊'}],
+ kyoto:['京都雨夜氛圍',{genre:'Japanese ambient',lead:'koto',sup:['ambient pads','field recordings of rain'],mood:'nostalgic and bittersweet',scene:'a rainy night in Kyoto',tempo:'slow, 65 BPM',struct:'三段式 A-B-A'}],
+ cafe:['晨間咖啡館爵士',{genre:'jazz',lead:'electric piano',sup:['upright bass','light brushed drums'],mood:'warm and peaceful',scene:'a peaceful morning cafe',tempo:'moderate, 95 BPM',struct:'Lo-fi 循環'}],
+ temple:['山寺中國風',{genre:'Chinese traditional fusion',lead:'guzheng',sup:['gentle flute','ambient pads'],mood:'calm and meditative',scene:'a misty mountain temple',tempo:'slow, 65 BPM',struct:'電影配樂'}]
+};
+
+const selHTML=([id,lab,opts])=>`<div><label class="f" for="${id}">${lab}</label><select id="${id}">${opts.map(([v,t])=>`<option value="${esc(v)}">${t}</option>`).join('')}</select></div>`;
+$('mainSel').innerHTML=MAIN.map(selHTML).join('');
+$('advSel').innerHTML=ADV.map(selHTML).join('');
+$('support').innerHTML=SUP.map(([v,t],i)=>`<label><input type="checkbox" value="${esc(v)}"${i===0?' checked':''}>${t}</label>`).join('');
+$('excl').innerHTML=EXC.map(([v,t,c])=>`<label><input type="checkbox" value="${esc(v)}"${c?' checked':''}>${t}</label>`).join('');
+$('structTpl').innerHTML=Object.keys(STRUCT).map((k,i)=>`<label><input type="radio" name="st" value="${esc(k)}"${i===0?' checked':''}>${k}</label>`).join('');
+$('preset').innerHTML='<option value="">選擇範例</option>'+Object.entries(PRESETS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
+$('meter').innerHTML=Array.from({length:28},(_,i)=>`<i style="height:${30+((i*37)%70)}%;animation-delay:${-(i*0.11).toFixed(2)}s"></i>`).join('');
+
+const SEL=[...MAIN,...ADV].map(x=>x[0]);
+const checked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(b=>b.value);
+const state=()=>{const s={};SEL.forEach(id=>s[id]=$(id).value);s.sup=checked('support');s.exc=checked('excl');s.excMore=$('exclMore').value;s.extra=$('extra').value;s.weird=$('weird').value;s.infl=$('infl').value;s.struct=(document.querySelector('input[name=st]:checked')||{}).value||'';return s};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+function render(){
+  const s=state();
+  const parts=[s.genre,s.era,s.lead+' lead',s.sup.length?'accompanied by '+list(s.sup):'solo-focused arrangement',s.mood,s.tempo,s.key,s.meter,s.duration,s.arrangement,'evoking '+s.scene,s.production,s.ending,s.extra.trim().replace(/[.,\s]+$/,''),'instrumental only, no vocals'];
+  const txt=parts.filter(Boolean).join(', ')+'.';
+  $('out').textContent=txt;
+  const n=txt.length;$('mLenC').textContent=n;
+  $('cc').innerHTML=n>1000?'<b class="warn">偏長，建議精簡</b>':n+' 字元';
+  const ex=[...s.exc,...s.excMore.split(/[,，]/).map(x=>x.trim()).filter(Boolean)];
+  $('exOut').textContent=ex.length?'Exclude: '+ex.join(', '):'（未選擇）';
+  const st=STRUCT[s.struct]||[];
+  $('stOut').textContent=st.length?st.map(x=>'['+x+']').join('\n\n'):'（不使用結構標籤，Lyrics 留空並開啟 Instrumental）';
+  const bpm=+(s.tempo.match(/(\d+) BPM/)||[0,80])[1];
+  $('mBpm').textContent=bpm+' BPM';
+  $('mLen').textContent=MAIN[5][2].find(o=>o[0]===s.duration)[1];
+  $('meter').style.setProperty('--beat',(60/bpm).toFixed(3)+'s');
+  $('weirdV').textContent=s.weird+'%';$('inflV').textContent=s.infl+'%';
+}
+
+function apply(s){
+  SEL.forEach(id=>{if(s[id]!==undefined){const el=$(id);if([...el.options].some(o=>o.value===s[id]))el.value=s[id]}});
+  if(s.sup)document.querySelectorAll('#support input').forEach(b=>b.checked=s.sup.includes(b.value));
+  if(s.exc)document.querySelectorAll('#excl input').forEach(b=>b.checked=s.exc.includes(b.value));
+  if(s.excMore!==undefined)$('exclMore').value=s.excMore;
+  if(s.extra!==undefined)$('extra').value=s.extra;
+  if(s.weird)$('weird').value=s.weird;if(s.infl)$('infl').value=s.infl;
+  if(s.struct!==undefined)document.querySelectorAll('input[name=st]').forEach(r=>r.checked=r.value===s.struct);
+  render();
+}
+const DEFAULT=state();
+
+let tt;function toast(t){const n=$('toast');n.textContent=t;n.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>n.classList.remove('on'),2000)}
+async function copy(t){
+  try{await navigator.clipboard.writeText(t);toast('已複製');return}catch(e){}
+  const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'已複製':'請長按文字手動複製');
+}
+
+/* 收藏 */
+const KEY='suno-instrumental-studio-v1';let favs=[];
+try{favs=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(favs))favs=[]}catch(e){favs=[]}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(e){toast('此環境無法儲存收藏')}};
+function renderFavs(){
+  const a=$('favs');
+  if(!favs.length){a.innerHTML='<p class="empty">尚無收藏。選好設定、輸入名稱後按「收藏目前設定」。</p>';return}
+  a.innerHTML=favs.map((f,i)=>`<div class="fav"><span>${esc(f.name)}</span><div><button class="b g" data-load="${i}">套用</button><button class="b g" data-del="${i}">刪除</button></div></div>`).join('');
+}
+
+/* 中文轉英文：離線詞庫 */
+const DICT={'鋼琴':'piano','毛氈鋼琴':'felt piano','電鋼琴':'electric piano','吉他':'guitar','木吉他':'acoustic guitar','大提琴':'cello','小提琴':'violin','弦樂':'strings','管弦':'orchestral','長笛':'flute','豎琴':'harp','古箏':'guzheng','二胡':'erhu','笛子':'bamboo flute','薩克斯風':'saxophone','合成器':'synthesizer','鼓':'drums','打擊樂':'percussion','音樂盒':'music box','貝斯':'bass','低音':'bass',
+'溫暖':'warm','溫柔':'gentle','柔和':'soft','輕柔':'soft','平靜':'calm','安靜':'quiet','寧靜':'serene','放鬆':'relaxing','療癒':'healing','悲傷':'sad','憂傷':'melancholic','難過':'sorrowful','懷舊':'nostalgic','浪漫':'romantic','夢幻':'dreamy','空靈':'ethereal','神秘':'mysterious','神祕':'mysterious','史詩':'epic','壯闊':'grand','希望':'hopeful','快樂':'happy','開心':'joyful','輕快':'light and upbeat','活潑':'lively','緊張':'tense','孤獨':'lonely','思念':'longing','感動':'moving','明亮':'bright','黑暗':'dark',
+'清晨':'early morning','早晨':'morning','黃昏':'dusk','夕陽':'sunset','日出':'sunrise','夜晚':'night','深夜':'late night','下雨':'rainy','雨':'rain','雪':'snow','風':'wind','海邊':'seaside','海浪':'ocean waves','海':'ocean','森林':'forest','山':'mountains','星空':'starry sky','城市':'city','咖啡館':'cafe','火車':'train','旅行':'travel','寺廟':'temple','春天':'spring','夏天':'summer','秋天':'autumn','冬天':'winter','京都':'Kyoto','日本':'Japanese','中國風':'Chinese style',
+'人聲':'vocals','歌聲':'singing','合唱':'choir','口白':'spoken words','哼唱':'humming','口哨':'whistling','饒舌':'rap','電吉他':'electric guitar','失真':'distortion','破音':'distortion','自動調音':'autotune','觀眾聲':'crowd noise','觀眾':'crowd','掌聲':'applause','雜音':'background noise','噪音':'noise','嘈雜':'noisy','重低音':'heavy bass','電子':'electronic','節拍':'beats','鈴聲':'bells','鈴鐺':'bells','琶音':'arpeggios','獨奏':'solo','伴奏':'accompaniment','和弦':'chords','旋律':'melody','節奏':'rhythm','刺耳':'harsh','強烈':'aggressive','突然':'abrupt','轉場':'transitions','尾奏':'outro','副歌':'chorus','高音':'high notes','管樂':'brass','銅管':'brass','木管':'woodwinds','風鈴':'wind chimes','鳥叫':'birdsong','蟲鳴':'insect sounds','柔美':'graceful','清新':'fresh','優雅':'elegant','慵懶':'lazy','輕盈':'airy','厚重':'heavy','沉穩':'steady','深情':'heartfelt',
+'慢慢':'gradually','慢':'slow','快':'fast','漸強':'crescendo','漸弱':'fading out','淡出':'fade out','高潮':'climax','加入':'joining in','結束':'ending','前奏':'intro','重複':'repeating','留白':'spacious pauses','殘響':'reverb','空間感':'spacious','復古':'retro','磁帶':'tape','電影感':'cinematic','有點':'slightly','很':'very','非常':'very'};
+const KEYS=Object.keys(DICT).sort((a,b)=>b.length-a.length);
+function offline(zh){
+  const unknown=new Set();
+  const segs=zh.split(/[，,。、；;！!？?\n]+/).map(seg=>{
+    const w=[];let i=0;
+    while(i<seg.length){const k=KEYS.find(k=>seg.startsWith(k,i));if(k){w.push(DICT[k]);i+=k.length}else{const ch=seg[i];if(/[一-鿿]/.test(ch)&&!'的了和與跟在有是一些著得地又'.includes(ch))unknown.add(ch);else if(/[a-z0-9]/i.test(ch))w.push(ch);i++}}
+    return w.join(' ').replace(/\s+/g,' ').trim();
+  }).filter(Boolean);
+  return {text:segs.join(', '),unknown:[...unknown].join('')};
+}
+let sample=null;
+(async()=>{try{if(window.claude&&claude.use){sample=await claude.use('sample');if(sample)$('aiState').textContent='可用 Claude 翻譯'}}catch(e){sample=null}})();
+const HAS_ZH=/[㐀-鿿]/;
+const PROMPTS={
+  desc:'Translate this Chinese description of an instrumental piece into concise English style tags for Suno AI. Keep any English words as they are. Output ONLY comma-separated lowercase tags (instruments, mood, texture, structure hints), max 30 words, no vocals, no explanations, no quotes.\n\nText: ',
+  excl:'Translate this list of sounds/elements to EXCLUDE from an AI-generated instrumental track into short English terms. Keep any English words as they are. Output ONLY comma-separated lowercase terms, no "no", no explanations, no quotes.\n\nText: '
+};
+/* 回傳 {en, note}；Claude 失敗時用離線詞庫，英文片段保留 */
+async function toEnglish(text,kind){
+  if(sample){
+    try{
+      const r=await sample(PROMPTS[kind]+text,{modelTier:'quick'});
+      const en=(r.text||'').trim().replace(/^["'\s]+|["'.\s]+$/g,'').replace(/\n+/g,', ');
+      if(en&&!HAS_ZH.test(en))return {en,note:'已用 Claude 轉成英文。'};
+    }catch(e){if(e&&e.code==='not_granted'){sample=null;$('aiState').textContent='離線詞庫模式'}}
+  }
+  const unk=[];
+  const en=text.split(/[，,、；;。\n]+/).map(seg=>{seg=seg.trim();if(!seg)return '';if(!HAS_ZH.test(seg))return seg;const o=offline(seg);if(o.unknown)unk.push(o.unknown);return o.text}).filter(Boolean).join(', ');
+  return {en,note:unk.length?'詞庫無法辨識：'+unk.join('')+'（可手動補上英文）':'已用離線詞庫轉成英文。'};
+}
+const busy=new Set();
+async function trField(id){
+  const f=$(id),txt=f.value.trim(),noteEl=$(id+'Note');
+  if(!HAS_ZH.test(txt)||busy.has(id))return;
+  busy.add(id);const btn=document.querySelector(`[data-tr="${id}"]`);btn.disabled=true;btn.textContent='轉換中…';
+  const {en,note}=await toEnglish(txt,id==='exclMore'?'excl':'desc');
+  btn.disabled=false;btn.textContent='⇄ 中文轉英文';busy.delete(id);
+  if(f.value.trim()!==txt){noteEl.textContent='內容已變更，請再按一次轉換。';return}
+  f.value=en;noteEl.textContent=note;render();toast('已轉成英文');
+}
+async function translate(){
+  const zh=$('zh').value.trim();if(!zh){toast('請先輸入中文描述');return}
+  const btn=$('trBtn');btn.disabled=true;btn.textContent='翻譯中…';
+  const {en,note}=await toEnglish(zh,'desc');
+  btn.disabled=false;btn.textContent='⇄ 轉成英文';
+  if(!en){toast('沒有可轉換的詞');$('trNote').textContent=note;return}
+  const cur=$('extra').value.trim().replace(/[,.\s]+$/,'');
+  $('extra').value=cur?cur+', '+en:en;$('trNote').textContent=note+' 已加入補充描述。';render();toast('已轉成英文');
+}
+
+/* 事件 */
+document.addEventListener('input',e=>{if(e.target.closest('.wrap')&&e.target.id!=='zh'&&e.target.id!=='pname')render()});
+document.addEventListener('change',e=>{if(e.target.id==='preset'){const p=PRESETS[e.target.value];if(p){apply(Object.assign({},DEFAULT,p[1]));toast('已套用：'+p[0])}e.target.value='';return}if(e.target.closest('.wrap'))render()});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tr){if(HAS_ZH.test($(t.dataset.tr).value))trField(t.dataset.tr);else toast('沒有需要轉換的中文')}
+  else if(t.dataset.copy)copy($(t.dataset.copy).textContent);
+  else if(t.dataset.load){apply(favs[+t.dataset.load].state);toast('已套用收藏')}
+  else if(t.dataset.del){favs.splice(+t.dataset.del,1);persist();renderFavs()}
+});
+$('trBtn').onclick=translate;
+['exclMore','extra'].forEach(id=>$(id).addEventListener('blur',()=>trField(id)));
+$('exclMore').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();trField('exclMore')}});
+$('trClear').onclick=()=>{$('zh').value='';$('trNote').textContent='已清除。'};
+$('rand').onclick=()=>{SEL.forEach(id=>{const s=$(id);s.selectedIndex=Math.floor(Math.random()*s.options.length)});document.querySelectorAll('#support input').forEach(b=>b.checked=Math.random()<.22);render();toast('已產生隨機靈感')};
+$('reset').onclick=()=>{apply(DEFAULT);$('zh').value='';toast('已恢復預設')};
+$('save').onclick=()=>{favs.unshift({name:$('pname').value.trim()||'未命名設定 '+(favs.length+1),state:state()});persist();renderFavs();$('pname').value='';toast('已收藏')};
+
+render();renderFavs();
+}
+</script>
+</body>
+</html>
