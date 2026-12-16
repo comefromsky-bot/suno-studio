@@ -67,13 +67,17 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
 <div>
   <section class="card">
     <h2>中文轉英文 <small id="aiState">離線詞庫模式</small></h2>
-    <label class="f" for="zh">用中文描述你想要的畫面或聲音</label>
-    <textarea id="zh" placeholder="例如：下雨的清晨，溫暖的鋼琴慢慢加入弦樂，有點懷舊，最後漸弱結束"></textarea>
+    <label class="f">選擇你想要的畫面或聲音</label>
+    <div class="grid" id="sceneSel"></div>
+    <p class="note" id="zhPreview" style="margin-top:12px"></p>
+    <label class="f" for="zh" style="margin-top:14px">其他描述（可選，自由輸入中文）</label>
+    <textarea id="zh" placeholder="例如：像在金澤的老街慢慢散步"></textarea>
     <div class="btns">
       <button class="b" id="trBtn">⇄ 轉成英文</button>
+      <button class="b g" id="sceneRand">🎲 隨機畫面</button>
       <button class="b g" id="trClear">清除</button>
     </div>
-    <p class="note" id="trNote">譯文會加到下方「補充描述」。可用 Claude 翻譯時會自動使用，否則用內建音樂詞庫逐詞轉換。</p>
+    <p class="note" id="trNote">下拉選項會直接換成準確的英文；自由輸入的部分會用 Claude（可用時）或內建詞庫轉換。結果加到下方「補充描述」。</p>
   </section>
 
   <section class="card">
@@ -117,8 +121,8 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
 .out{position:sticky;top:16px}
 @media(max-width:900px){.out{position:static}}
 .sheet{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.meter{background:var(--deep);height:96px;padding:16px 18px;display:flex;align-items:end;gap:4px}
-.meter i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#ff8a6e,var(--acc) 40%,#7ea0ff);transform-origin:bottom;animation:pulse var(--beat,0.75s) ease-in-out infinite alternate}
+.vu{background:var(--deep);height:96px;padding:16px 18px;display:flex;align-items:end;gap:4px}
+.vu i{flex:1;display:block;border-radius:3px 3px 0 0;background:linear-gradient(#ff8a6e,var(--acc) 40%,#7ea0ff);transform-origin:bottom;animation:pulse var(--beat,0.75s) ease-in-out infinite alternate}
 @keyframes pulse{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
 .meta{background:var(--deep);color:#c9d2f2;display:flex;justify-content:space-between;gap:10px;padding:0 18px 12px;font-size:13px;white-space:nowrap}
 .meta b{color:#fff;font-variant-numeric:tabular-nums}
@@ -132,7 +136,7 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
 </style>
 <aside class="out">
   <div class="sheet">
-    <div class="meter" id="meter" aria-hidden="true"></div>
+    <div class="vu" id="vu" aria-hidden="true"></div>
     <div class="meta"><span>速度 <b id="mBpm">80 BPM</b></span><span>長度 <b id="mLen">3 分鐘</b></span><span>字數 <b id="mLenC">0</b></span></div>
     <div class="blk">
       <h3>Style of Music <span id="cc"></span></h3>
@@ -216,6 +220,19 @@ const PRESETS={
  temple:['山寺中國風',{genre:'Chinese traditional fusion',lead:'guzheng',sup:['gentle flute','ambient pads'],mood:'calm and meditative',scene:'a misty mountain temple',tempo:'slow, 65 BPM',struct:'電影配樂'}]
 };
 
+const SCENE=[
+ ['sTime','時間',[['清晨','early morning'],['早晨','morning light'],['午後','lazy afternoon'],['黃昏','golden dusk'],['夕陽西下','sunset glow'],['深夜','late night'],['午夜','midnight stillness']]],
+ ['sWeather','天氣與氛圍',[['下雨','gentle rain'],['大雨','heavy rain outside'],['下雪','soft falling snow'],['晴朗','clear sunny sky'],['起霧','misty fog'],['微風','light breeze'],['滿天星光','starlit sky']]],
+ ['sPlace','地點',[['海邊','by the seaside'],['森林','in a quiet forest'],['山中寺廟','at a mountain temple'],['日本老街','in an old Japanese street'],['城市夜景','over city lights at night'],['咖啡館','in a cozy cafe'],['火車窗邊','by a train window'],['湖畔','by a still lake'],['花園','in a blooming garden'],['雪山','among snowy mountains']]],
+ ['sOpen','開頭',[['鋼琴獨奏開始','opening with solo piano'],['雨聲環境音開始','opening with rain ambience'],['吉他輕撥開始','opening with softly plucked guitar'],['弦樂緩緩進入','opening with slowly rising strings'],['合成器鋪底開始','opening with warm synth pads'],['音樂盒旋律開始','opening with a music box melody']]],
+ ['sDevelop','發展',[['慢慢加入弦樂','strings gradually join in'],['逐漸加入輕柔鼓聲','soft drums gradually enter'],['樂器一層層堆疊','instruments layer up one by one'],['中段轉為明亮','turning brighter in the middle section'],['中段安靜留白','a quiet spacious middle section'],['主旋律重複變奏','the main melody returns with variations']]],
+ ['sFeel','感覺',[['有點懷舊','slightly nostalgic'],['溫暖療癒','warm and healing'],['帶點憂傷','tinged with sadness'],['夢幻空靈','dreamy and ethereal'],['充滿希望','full of hope'],['寧靜禪意','serene and zen-like'],['浪漫溫柔','romantic and tender'],['壯闊感動','grand and moving']]],
+ ['sEnd','結尾',[['最後漸弱淡出','fading out softly at the end'],['最後回到主旋律','returning to the main theme at the end'],['以餘音和弦結束','ending on a lingering chord'],['最後只剩鋼琴','ending with piano alone'],['最後只剩雨聲','ending with only the sound of rain']]]
+];
+const SCN=SCENE.map(x=>x[0]);
+$('sceneSel').innerHTML=SCENE.map(([id,lab,opts])=>`<div><label class="f" for="${id}" style="font-weight:500">${lab}</label><select id="${id}"><option value="">不指定</option>${opts.map(([z,e])=>`<option value="${esc(e)}">${z}</option>`).join('')}</select></div>`).join('');
+function scenePick(){const zh=[],en=[];SCN.forEach(id=>{const s=$(id);if(s.value){zh.push(s.options[s.selectedIndex].text);en.push(s.value)}});return {zh,en}}
+function sceneShow(){const {zh}=scenePick();$('zhPreview').textContent=zh.length?'目前畫面：'+zh.join('，'):'尚未選擇，可從下拉選單挑選，或在下方自由輸入。'}
 const selHTML=([id,lab,opts])=>`<div><label class="f" for="${id}">${lab}</label><select id="${id}">${opts.map(([v,t])=>`<option value="${esc(v)}">${t}</option>`).join('')}</select></div>`;
 $('mainSel').innerHTML=MAIN.map(selHTML).join('');
 $('advSel').innerHTML=ADV.map(selHTML).join('');
@@ -223,7 +240,7 @@ $('support').innerHTML=SUP.map(([v,t],i)=>`<label><input type="checkbox" value="
 $('excl').innerHTML=EXC.map(([v,t,c])=>`<label><input type="checkbox" value="${esc(v)}"${c?' checked':''}>${t}</label>`).join('');
 $('structTpl').innerHTML=Object.keys(STRUCT).map((k,i)=>`<label><input type="radio" name="st" value="${esc(k)}"${i===0?' checked':''}>${k}</label>`).join('');
 $('preset').innerHTML='<option value="">選擇範例</option>'+Object.entries(PRESETS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
-$('meter').innerHTML=Array.from({length:28},(_,i)=>`<i style="height:${30+((i*37)%70)}%;animation-delay:${-(i*0.11).toFixed(2)}s"></i>`).join('');
+$('vu').innerHTML=Array.from({length:28},(_,i)=>`<i style="height:${Math.round(64*(30+((i*37)%70))/100)}px;animation-delay:${-(i*0.11).toFixed(2)}s"></i>`).join('');
 
 const SEL=[...MAIN,...ADV].map(x=>x[0]);
 const checked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(b=>b.value);
@@ -244,7 +261,7 @@ function render(){
   const bpm=+(s.tempo.match(/(\d+) BPM/)||[0,80])[1];
   $('mBpm').textContent=bpm+' BPM';
   $('mLen').textContent=MAIN[5][2].find(o=>o[0]===s.duration)[1];
-  $('meter').style.setProperty('--beat',(60/bpm).toFixed(3)+'s');
+  $('vu').style.setProperty('--beat',(60/bpm).toFixed(3)+'s');
   $('weirdV').textContent=s.weird+'%';$('inflV').textContent=s.infl+'%';
 }
 
@@ -324,10 +341,15 @@ async function trField(id){
   f.value=en;noteEl.textContent=note;render();toast('已轉成英文');
 }
 async function translate(){
-  const zh=$('zh').value.trim();if(!zh){toast('請先輸入中文描述');return}
-  const btn=$('trBtn');btn.disabled=true;btn.textContent='翻譯中…';
-  const {en,note}=await toEnglish(zh,'desc');
-  btn.disabled=false;btn.textContent='⇄ 轉成英文';
+  const zh=$('zh').value.trim(),pick=scenePick();
+  if(!zh&&!pick.en.length){toast('請先選擇畫面或輸入描述');return}
+  let en=pick.en.join(', '),note='已把選擇的畫面轉成英文。';
+  if(zh){
+    const btn=$('trBtn');btn.disabled=true;btn.textContent='翻譯中…';
+    const r=await toEnglish(zh,'desc');
+    btn.disabled=false;btn.textContent='⇄ 轉成英文';
+    if(r.en)en=en?en+', '+r.en:r.en;note=r.note;
+  }
   if(!en){toast('沒有可轉換的詞');$('trNote').textContent=note;return}
   const cur=$('extra').value.trim().replace(/[,.\s]+$/,'');
   $('extra').value=cur?cur+', '+en:en;$('trNote').textContent=note+' 已加入補充描述。';render();toast('已轉成英文');
@@ -346,9 +368,11 @@ document.addEventListener('click',e=>{
 $('trBtn').onclick=translate;
 ['exclMore','extra'].forEach(id=>$(id).addEventListener('blur',()=>trField(id)));
 $('exclMore').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();trField('exclMore')}});
-$('trClear').onclick=()=>{$('zh').value='';$('trNote').textContent='已清除。'};
+$('trClear').onclick=()=>{$('zh').value='';SCN.forEach(id=>$(id).value='');sceneShow();$('trNote').textContent='已清除。'};
+$('sceneRand').onclick=()=>{SCN.forEach(id=>{const s=$(id);s.selectedIndex=1+Math.floor(Math.random()*(s.options.length-1))});sceneShow();toast('已隨機挑選畫面')};
+SCN.forEach(id=>$(id).addEventListener('change',sceneShow));sceneShow();
 $('rand').onclick=()=>{SEL.forEach(id=>{const s=$(id);s.selectedIndex=Math.floor(Math.random()*s.options.length)});document.querySelectorAll('#support input').forEach(b=>b.checked=Math.random()<.22);render();toast('已產生隨機靈感')};
-$('reset').onclick=()=>{apply(DEFAULT);$('zh').value='';toast('已恢復預設')};
+$('reset').onclick=()=>{apply(DEFAULT);$('zh').value='';SCN.forEach(id=>$(id).value='');sceneShow();toast('已恢復預設')};
 $('save').onclick=()=>{favs.unshift({name:$('pname').value.trim()||'未命名設定 '+(favs.length+1),state:state()});persist();renderFavs();$('pname').value='';toast('已收藏')};
 
 render();renderFavs();
