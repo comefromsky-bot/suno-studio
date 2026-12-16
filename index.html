@@ -72,6 +72,14 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
     <p class="note" id="zhPreview" style="margin-top:12px"></p>
     <label class="f" for="zh" style="margin-top:14px">其他描述（可選，自由輸入中文）</label>
     <textarea id="zh" placeholder="例如：像在金澤的老街慢慢散步"></textarea>
+    <label class="f" for="common" style="margin-top:12px">常用其他描述</label>
+    <div class="crow">
+      <select id="common"></select>
+      <button class="b g" id="commonAdd">＋ 新增常用其他描述</button>
+      <button class="b g" id="commonDel">刪除常用描述</button>
+    </div>
+    <p class="note" id="commonNote">在上方輸入描述後按「新增常用其他描述」存起來；以後從下拉選單選擇，就會加入上方欄位。</p>
+    <style>.crow{display:flex;flex-wrap:wrap;gap:9px}.crow select{flex:1 1 220px}</style>
     <div class="btns">
       <button class="b" id="trBtn">⇄ 轉成英文</button>
       <button class="b g" id="sceneRand">🎲 隨機畫面</button>
@@ -372,6 +380,39 @@ $('exclMore').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)
 $('trClear').onclick=()=>{$('zh').value='';SCN.forEach(id=>$(id).value='');sceneShow();$('trNote').textContent='已清除。'};
 $('sceneRand').onclick=()=>{SCN.forEach(id=>{const s=$(id);s.selectedIndex=1+Math.floor(Math.random()*(s.options.length-1))});sceneShow();toast('已隨機挑選畫面')};
 SCN.forEach(id=>$(id).addEventListener('change',sceneShow));sceneShow();
+
+/* 常用其他描述 */
+const CKEY='suno-instrumental-common-v1';let common=[],delMode=false;
+try{common=JSON.parse(localStorage.getItem(CKEY)||'[]');if(!Array.isArray(common))common=[]}catch(e){common=[]}
+const saveCommon=()=>{try{localStorage.setItem(CKEY,JSON.stringify(common))}catch(e){toast('此環境無法儲存常用描述')}};
+const NOTE0='在上方輸入描述後按「新增常用其他描述」存起來；以後從下拉選單選擇，就會加入上方欄位。';
+function setDel(on){
+  delMode=on&&common.length>0;
+  $('commonDel').textContent=delMode?'完成刪除':'刪除常用描述';
+  $('common').style.borderColor=delMode?'var(--acc)':'';
+  $('commonNote').textContent=delMode?'刪除模式：從下拉選單選中的描述會被刪除。完成後按「完成刪除」。':NOTE0;
+  renderCommon();
+}
+function renderCommon(){
+  const head=!common.length?'尚無常用描述':delMode?'選擇要刪除的描述':'選擇常用描述（'+common.length+' 筆）';
+  $('common').innerHTML=`<option value="">${head}</option>`+common.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');
+}
+$('common').addEventListener('change',e=>{
+  const i=e.target.value,c=common[+i];if(i===''||c===undefined)return;
+  if(delMode){common.splice(+i,1);saveCommon();toast('已刪除：'+c);setDel(common.length>0);return}
+  const cur=$('zh').value.trim().replace(/[，,、\s]+$/,'');
+  if(cur.split(/[，,、]/).map(x=>x.trim()).includes(c))toast('已經在欄位裡了');
+  else{$('zh').value=cur?cur+'，'+c:c;toast('已加入：'+c)}
+  e.target.value='';
+});
+$('commonAdd').onclick=()=>{
+  const v=$('zh').value.trim().replace(/[，,、\s]+$/,'');
+  if(!v){toast('請先在上方欄位輸入描述');return}
+  if(common.includes(v)){toast('這筆已經在常用清單裡');return}
+  common.unshift(v);saveCommon();setDel(false);$('commonNote').textContent='已新增：'+v;toast('已新增常用描述');
+};
+$('commonDel').onclick=()=>{if(!common.length){toast('沒有可刪除的常用描述');return}setDel(!delMode)};
+renderCommon();
 $('rand').onclick=()=>{SEL.forEach(id=>{const s=$(id);s.selectedIndex=Math.floor(Math.random()*s.options.length)});document.querySelectorAll('#support input').forEach(b=>b.checked=Math.random()<.22);render();toast('已產生隨機靈感')};
 $('reset').onclick=()=>{apply(DEFAULT);$('zh').value='';SCN.forEach(id=>$(id).value='');sceneShow();toast('已恢復預設')};
 $('save').onclick=()=>{favs.unshift({name:$('pname').value.trim()||'未命名設定 '+(favs.length+1),state:state()});persist();renderFavs();$('pname').value='';toast('已收藏')};
