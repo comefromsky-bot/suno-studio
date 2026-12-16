@@ -112,7 +112,7 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
   <section class="card">
     <h2>補充描述 <small>中文或英文</small></h2>
     <textarea id="extra" placeholder="例如：琶音、大提琴獨奏、最後漸弱淡出"></textarea>
-    <div class="btns"><button class="b g" data-tr="extra">⇄ 中文轉英文</button></div>
+    <div class="btns"><button class="b g" data-tr="extra">⇄ 中文轉英文</button><button class="b g" data-copyval="extra">複製描述</button></div>
     <p class="note" id="extraNote">輸入中文後，離開欄位會自動轉成英文；已經是英文的部分會保留。</p>
   </section>
 </div>
@@ -362,6 +362,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.tr){if(HAS_ZH.test($(t.dataset.tr).value))trField(t.dataset.tr);else toast('沒有需要轉換的中文')}
   else if(t.dataset.copy)copy($(t.dataset.copy).textContent);
+  else if(t.dataset.copyval){const v=$(t.dataset.copyval).value.trim();if(v)copy(v);else toast('補充描述是空的')}
   else if(t.dataset.load){apply(favs[+t.dataset.load].state);toast('已套用收藏')}
   else if(t.dataset.del){favs.splice(+t.dataset.del,1);persist();renderFavs()}
 });
