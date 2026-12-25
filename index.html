@@ -47,7 +47,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .card h2 small{font-size:13px;font-weight:500;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 label.f{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-select,input[type=text],textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 12px;font-size:16px}
+select,input[type=text],input[type=search],textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 12px;font-size:16px}
 textarea{min-height:84px;resize:vertical;line-height:1.55}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:14px;cursor:pointer;background:var(--card);user-select:none}
@@ -91,37 +91,19 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
   <section class="card">
     <h2>音樂元素</h2>
     <div class="grid" id="mainSel"></div>
-  </section>
-
-  <section class="card">
-    <h2>Suno 標籤庫 <small id="tagCount">可複選</small></h2>
-    <div class="tabs" role="tablist" id="tagTabs"></div>
-    <input type="text" id="tagQ" placeholder="搜尋或新增（中文或英文）" style="margin-top:12px">
-    <div id="tagSel" class="tsel"></div>
-    <div id="tagList" class="tlist"></div>
-    <p class="note">點一下選取，再點一下取消。曲風會接在音樂風格後面，樂器加在搭配樂器後面，主題會寫成「inspired by …」。搜尋不到時可以直接新增自己的標籤。</p>
+    <div id="pickers"></div>
+    <p class="note">副風格、搭配樂器、主題都可以加選多個：從「＋ 加入」選單挑，或在旁邊搜尋框打中文／英文篩選，找不到時按 Enter 或選「＋ 新增」建立自己的標籤。</p>
   </section>
   <style>
-  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
-  .tabs button{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:800;font-size:16px;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
-  .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
-  .tlist{max-height:440px;overflow-y:auto;margin-top:12px;padding-right:4px}
-  .tlist h4{font-size:13px;color:var(--mute);margin:14px 0 8px;font-weight:700}
-  .tlist h4:first-child{margin-top:0}
-  .tg{display:inline-flex;align-items:baseline;gap:6px;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;margin:0 6px 8px 0;font-size:14px;cursor:pointer;color:var(--ink)}
+  .pkw{margin-top:16px}
+  .pk{display:flex;flex-wrap:wrap;gap:8px}
+  .pk input{flex:1 1 180px}
+  .pk select{flex:1 1 220px}
+  .tg{display:inline-flex;align-items:baseline;gap:6px;min-height:38px;border:1px solid var(--acc);background:var(--accsoft);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
   .tg small{color:var(--mute);font-size:12px}
-  .tg[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
-  .tg.top{font-weight:700}
-  .tg.add{border-style:dashed;color:var(--acc)}
-  .tsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .tsel:empty{display:none}
-  .tsel .tg{background:var(--accsoft);border-color:var(--acc);margin:0}
   </style>
-
-  <section class="card">
-    <h2>搭配樂器 <small>可複選</small></h2>
-    <div class="chips" id="support"></div>
-  </section>
 
   <section class="card">
     <h2>進階設定</h2>
@@ -318,50 +300,53 @@ Object.values(TAGS).forEach(t=>t.groups=t.groups.map(([h,s])=>[h,P(s)]));
 const TKEY='suno-instrumental-mytags-v1';let myTags={g:[],l:[],i:[]};
 try{const m=JSON.parse(localStorage.getItem(TKEY)||'{}');['g','l','i'].forEach(k=>{if(Array.isArray(m[k]))myTags[k]=m[k]})}catch(e){}
 const saveMy=()=>{try{localStorage.setItem(TKEY,JSON.stringify(myTags))}catch(e){toast('此環境無法儲存自訂標籤')}};
-let tagTab='g',tagPick={g:[],l:[],i:[]};
-const zhOf=(k,en)=>{const t=TAGS[k];for(const [e,z] of [...t.top,...t.groups.flatMap(g=>g[1]),...myTags[k]])if(e===en)return z;return en};
-const chip=(k,[e,z],cls='')=>`<button class="tg ${cls}" data-tk="${k}" data-te="${esc(e)}" aria-pressed="${tagPick[k].includes(e)}">${esc(z)}${z!==e?` <small>${esc(e)}</small>`:''}</button>`;
-function renderTags(){
-  $('tagTabs').innerHTML=Object.entries(TAGS).map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tagTab}">${t.name}${tagPick[k].length?' · '+tagPick[k].length:''}</button>`).join('');
-  const q=$('tagQ').value.trim().toLowerCase(),t=TAGS[tagTab];
+let tagPick={g:[],l:[],i:['soft strings']};
+const PK={g:{lab:'副風格（可加選）',ph:'搜尋曲風',add:'＋ 加入副風格'},i:{lab:'搭配樂器（可加選）',ph:'搜尋樂器',add:'＋ 加入搭配樂器'},l:{lab:'主題（可加選）',ph:'搜尋主題',add:'＋ 加入主題'}};
+const pkGroups=k=>[...(myTags[k].length?[['我的標籤',myTags[k]]]:[]),...(k==='i'?[['常用搭配',SUP]]:[]),['主分類',TAGS[k].top],...TAGS[k].groups];
+const pkAll=k=>pkGroups(k).flatMap(g=>g[1]);
+const zhOf=(k,en)=>{const f=pkAll(k).find(([e])=>e===en);return f?f[1]:en};
+$('pickers').innerHTML=['g','i','l'].map(k=>`<div class="pkw"><label class="f" for="pks-${k}">${PK[k].lab}</label><div class="pk"><input type="search" id="pkq-${k}" placeholder="${PK[k].ph}（中文或英文）"><select id="pks-${k}"></select></div><div class="tsel" id="pkt-${k}"></div></div>`).join('');
+function renderPk(k){
+  const qRaw=$('pkq-'+k).value.trim(),q=qRaw.toLowerCase();
   const hit=([e,z])=>!q||e.toLowerCase().includes(q)||z.toLowerCase().includes(q);
-  let html='';
-  if(myTags[tagTab].length){const m=myTags[tagTab].filter(hit);if(m.length)html+='<h4>我的標籤</h4>'+m.map(x=>chip(tagTab,x)).join('')}
-  const top=t.top.filter(hit);if(top.length)html+=(q?'<h4>主分類</h4>':'')+top.map(x=>chip(tagTab,x,'top')).join('');
-  t.groups.forEach(([h,list])=>{const l=list.filter(hit);if(l.length)html+=`<h4>${esc(h)}</h4>`+l.map(x=>chip(tagTab,x)).join('')});
-  const all=[...t.top,...t.groups.flatMap(g=>g[1]),...myTags[tagTab]];
-  if(q&&!all.some(([e,z])=>e.toLowerCase()===q||z.toLowerCase()===q))html=`<button class="tg add" id="tagAdd">＋ 新增「${esc($('tagQ').value.trim())}」</button>`+html;
-  $('tagList').innerHTML=html||'<p class="empty">找不到符合的標籤。</p>';
-  const sel=['g','l','i'].flatMap(k=>tagPick[k].map(e=>`<button class="tg" data-tdel="${k}" data-te="${esc(e)}">${esc(zhOf(k,e))} ✕</button>`));
-  $('tagSel').innerHTML=sel.join('');
-  const n=sel.length;$('tagCount').textContent=n?'已選 '+n+' 個':'可複選';
+  let n=0;
+  const groups=pkGroups(k).map(([h,l])=>{const f=l.filter(x=>hit(x)&&!tagPick[k].includes(x[0]));n+=f.length;return f.length?`<optgroup label="${esc(h)}">${f.map(([e,z])=>`<option value="${esc(e)}">${esc(z)}${z!==e?'（'+esc(e)+'）':''}</option>`).join('')}</optgroup>`:''}).join('');
+  const exact=pkAll(k).some(([e,z])=>e.toLowerCase()===q||z.toLowerCase()===q);
+  const head=q?(n?`找到 ${n} 項，請點選`:'沒有符合的項目'):PK[k].add+(tagPick[k].length?`（已選 ${tagPick[k].length}）`:'');
+  $('pks-'+k).innerHTML=`<option value="">${esc(head)}</option>`+(q&&!exact?`<option value="__add">＋ 新增「${esc(qRaw)}」</option>`:'')+groups;
+  $('pkt-'+k).innerHTML=tagPick[k].map(e=>`<button class="tg" data-pk="${k}" data-te="${esc(e)}" aria-label="移除 ${esc(zhOf(k,e))}">${esc(zhOf(k,e))}${zhOf(k,e)!==e?` <small>${esc(e)}</small>`:''} ✕</button>`).join('');
 }
-async function addTag(){
-  const raw=$('tagQ').value.trim();if(!raw)return;
+function renderTags(){['g','i','l'].forEach(renderPk)}
+function pickAdd(k,en){if(!tagPick[k].includes(en))tagPick[k].push(en);$('pkq-'+k).value='';renderPk(k);render()}
+async function addCustom(k){
+  const raw=$('pkq-'+k).value.trim();if(!raw){toast('請先在搜尋框輸入名稱');return}
   let en=raw,zh=raw;
   if(HAS_ZH.test(raw)){const r=await toEnglish(raw,'desc');en=(r.en||'').split(',')[0].trim();if(!en||HAS_ZH.test(en)){toast('無法轉成英文，請改用英文輸入');return}}
-  else zh=raw;
-  myTags[tagTab].unshift([en,zh]);saveMy();
-  if(!tagPick[tagTab].includes(en))tagPick[tagTab].push(en);
-  $('tagQ').value='';renderTags();render();toast('已新增並選取：'+zh);
+  if(!myTags[k].some(([e])=>e===en)){myTags[k].unshift([en,zh]);saveMy()}
+  pickAdd(k,en);toast('已新增並加入：'+zh);
 }
-$('tagQ').addEventListener('input',()=>{renderTags();$('tagList').scrollTop=0});
-$('tagQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if($('tagAdd'))addTag()}});
-$('tagList').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.id==='tagAdd'){addTag();return}
-  const k=b.dataset.tk,en=b.dataset.te,a=tagPick[k],i=a.indexOf(en);
-  i<0?a.push(en):a.splice(i,1);renderTags();render();
+['g','i','l'].forEach(k=>{
+  $('pks-'+k).addEventListener('change',e=>{const v=e.target.value;if(!v)return;if(v==='__add')addCustom(k);else pickAdd(k,v)});
+  $('pkq-'+k).addEventListener('input',()=>renderPk(k));
+  $('pkq-'+k).addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();
+    const q=e.target.value.trim().toLowerCase();if(!q)return;
+    const all=pkAll(k).filter(([en,z])=>!tagPick[k].includes(en));
+    const ex=all.find(([en,z])=>en.toLowerCase()===q||z.toLowerCase()===q);
+    const m=all.filter(([en,z])=>en.toLowerCase().includes(q)||z.toLowerCase().includes(q));
+    if(ex)pickAdd(k,ex[0]);else if(m.length===1)pickAdd(k,m[0][0]);else if(!m.length)addCustom(k);else toast('符合 '+m.length+' 項，請從選單點選');
+  });
+  $('pkt-'+k).addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;const a=tagPick[k];a.splice(a.indexOf(b.dataset.te),1);renderPk(k);render()});
 });
-$('tagTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tagTab=b.dataset.tab;$('tagQ').value='';renderTags();$('tagList').scrollTop=0}});
-$('tagSel').addEventListener('click',e=>{const b=e.target.closest('[data-tdel]');if(!b)return;const a=tagPick[b.dataset.tdel];a.splice(a.indexOf(b.dataset.te),1);renderTags();render()});
 $('sceneSel').innerHTML=SCENE.map(([id,lab,opts])=>`<div><label class="f" for="${id}" style="font-weight:500">${lab}</label><select id="${id}"><option value="">不指定</option>${opts.map(([z,e])=>`<option value="${esc(e)}">${z}</option>`).join('')}</select></div>`).join('');
 function scenePick(){const zh=[],en=[];SCN.forEach(id=>{const s=$(id);if(s.value){zh.push(s.options[s.selectedIndex].text);en.push(s.value)}});return {zh,en}}
 function sceneShow(){const {zh}=scenePick();$('zhPreview').textContent=zh.length?'目前畫面：'+zh.join('，'):'尚未選擇，可從下拉選單挑選，或在下方自由輸入。'}
-const selHTML=([id,lab,opts])=>`<div><label class="f" for="${id}">${lab}</label><select id="${id}">${opts.map(([v,t])=>`<option value="${esc(v)}">${t}</option>`).join('')}</select></div>`;
+const EXTRA={genre:'g',lead:'i'};
+const optG=(label,list)=>`<optgroup label="${esc(label)}">${list.map(([e,z])=>`<option value="${esc(e.toLowerCase())}">${esc(z)}${z!==e?'（'+esc(e)+'）':''}</option>`).join('')}</optgroup>`;
+const selHTML=([id,lab,opts])=>{const opt=opts.map(([v,t])=>`<option value="${esc(v)}">${t}</option>`).join('');const k=EXTRA[id];
+  return `<div><label class="f" for="${id}">${lab}</label><select id="${id}">${k?`<optgroup label="常用">${opt}</optgroup>`+optG('Suno 主分類',TAGS[k].top)+TAGS[k].groups.map(([h,l])=>optG(h,l)).join(''):opt}</select></div>`};
 $('mainSel').innerHTML=MAIN.map(selHTML).join('');
 $('advSel').innerHTML=ADV.map(selHTML).join('');
-$('support').innerHTML=SUP.map(([v,t],i)=>`<label><input type="checkbox" value="${esc(v)}"${i===0?' checked':''}>${t}</label>`).join('');
 $('excl').innerHTML=EXC.map(([v,t,c])=>`<label><input type="checkbox" value="${esc(v)}"${c?' checked':''}>${t}</label>`).join('');
 $('structTpl').innerHTML=Object.keys(STRUCT).map((k,i)=>`<label><input type="radio" name="st" value="${esc(k)}"${i===0?' checked':''}>${k}</label>`).join('');
 $('preset').innerHTML='<option value="">選擇範例</option>'+Object.entries(PRESETS).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
@@ -369,12 +354,12 @@ $('vu').innerHTML=Array.from({length:28},(_,i)=>`<i style="height:${Math.round(6
 
 const SEL=[...MAIN,...ADV].map(x=>x[0]);
 const checked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(b=>b.value);
-const state=()=>{const s={};SEL.forEach(id=>s[id]=$(id).value);s.sup=checked('support');s.exc=checked('excl');s.excMore=$('exclMore').value;s.extra=$('extra').value;s.weird=$('weird').value;s.infl=$('infl').value;s.struct=(document.querySelector('input[name=st]:checked')||{}).value||'';s.tags={g:[...tagPick.g],l:[...tagPick.l],i:[...tagPick.i]};return s};
+const state=()=>{const s={};SEL.forEach(id=>s[id]=$(id).value);s.sup=[...tagPick.i];s.exc=checked('excl');s.excMore=$('exclMore').value;s.extra=$('extra').value;s.weird=$('weird').value;s.infl=$('infl').value;s.struct=(document.querySelector('input[name=st]:checked')||{}).value||'';s.tags={g:[...tagPick.g],l:[...tagPick.l]};return s};
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 
 function render(){
   const s=state();
-  const parts=[s.genre,...s.tags.g.map(x=>x.toLowerCase()),s.era,s.lead+' lead',s.sup.length?'accompanied by '+list(s.sup):'solo-focused arrangement',s.tags.i.length?'featuring '+list(s.tags.i.map(x=>x.toLowerCase())):'',s.tags.l.length?'inspired by themes of '+list(s.tags.l.map(x=>x.toLowerCase())):'',s.mood,s.tempo,s.key,s.meter,s.duration,s.arrangement,'evoking '+s.scene,s.production,s.ending,s.extra.trim().replace(/[.,\s]+$/,''),'instrumental only, no vocals'];
+  const parts=[s.genre,...s.tags.g.map(x=>x.toLowerCase()),s.era,s.lead+' lead',s.sup.length?'accompanied by '+list(s.sup.map(x=>x.toLowerCase())):'solo-focused arrangement',s.tags.l.length?'inspired by themes of '+list(s.tags.l.map(x=>x.toLowerCase())):'',s.mood,s.tempo,s.key,s.meter,s.duration,s.arrangement,'evoking '+s.scene,s.production,s.ending,s.extra.trim().replace(/[.,\s]+$/,''),'instrumental only, no vocals'];
   const txt=parts.filter(Boolean).join(', ')+'.';
   $('out').textContent=txt;
   const n=txt.length;$('mLenC').textContent=n;
@@ -392,13 +377,12 @@ function render(){
 
 function apply(s){
   SEL.forEach(id=>{if(s[id]!==undefined){const el=$(id);if([...el.options].some(o=>o.value===s[id]))el.value=s[id]}});
-  if(s.sup)document.querySelectorAll('#support input').forEach(b=>b.checked=s.sup.includes(b.value));
   if(s.exc)document.querySelectorAll('#excl input').forEach(b=>b.checked=s.exc.includes(b.value));
   if(s.excMore!==undefined)$('exclMore').value=s.excMore;
   if(s.extra!==undefined)$('extra').value=s.extra;
   if(s.weird)$('weird').value=s.weird;if(s.infl)$('infl').value=s.infl;
   if(s.struct!==undefined)document.querySelectorAll('input[name=st]').forEach(r=>r.checked=r.value===s.struct);
-  const t=s.tags||{};tagPick={g:[...(t.g||[])],l:[...(t.l||[])],i:[...(t.i||[])]};renderTags();
+  const t=s.tags||{};tagPick={g:[...(t.g||[])],l:[...(t.l||[])],i:[...new Set([...(s.sup||[]),...(t.i||[])])]};renderTags();
   render();
 }
 const DEFAULT=state();
@@ -531,7 +515,7 @@ $('commonAdd').onclick=()=>{
 };
 $('commonDel').onclick=()=>{if(!common.length){toast('沒有可刪除的常用描述');return}setDel(!delMode)};
 renderCommon();
-$('rand').onclick=()=>{SEL.forEach(id=>{const s=$(id);s.selectedIndex=Math.floor(Math.random()*s.options.length)});document.querySelectorAll('#support input').forEach(b=>b.checked=Math.random()<.22);render();toast('已產生隨機靈感')};
+$('rand').onclick=()=>{SEL.forEach(id=>{const s=$(id);s.selectedIndex=Math.floor(Math.random()*s.options.length)});tagPick.i=SUP.map(x=>x[0]).sort(()=>Math.random()-.5).slice(0,1+Math.floor(Math.random()*3));renderPk('i');render();toast('已產生隨機靈感')};
 $('reset').onclick=()=>{apply(DEFAULT);$('zh').value='';SCN.forEach(id=>$(id).value='');sceneShow();toast('已恢復預設')};
 $('save').onclick=()=>{favs.unshift({name:$('pname').value.trim()||'未命名設定 '+(favs.length+1),state:state()});persist();renderFavs();$('pname').value='';toast('已收藏')};
 
