@@ -94,6 +94,31 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
   </section>
 
   <section class="card">
+    <h2>Suno 標籤庫 <small id="tagCount">可複選</small></h2>
+    <div class="tabs" role="tablist" id="tagTabs"></div>
+    <input type="text" id="tagQ" placeholder="搜尋或新增（中文或英文）" style="margin-top:12px">
+    <div id="tagSel" class="tsel"></div>
+    <div id="tagList" class="tlist"></div>
+    <p class="note">點一下選取，再點一下取消。曲風會接在音樂風格後面，樂器加在搭配樂器後面，主題會寫成「inspired by …」。搜尋不到時可以直接新增自己的標籤。</p>
+  </section>
+  <style>
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+  .tabs button{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:800;font-size:16px;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+  .tlist{max-height:440px;overflow-y:auto;margin-top:12px;padding-right:4px}
+  .tlist h4{font-size:13px;color:var(--mute);margin:14px 0 8px;font-weight:700}
+  .tlist h4:first-child{margin-top:0}
+  .tg{display:inline-flex;align-items:baseline;gap:6px;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;margin:0 6px 8px 0;font-size:14px;cursor:pointer;color:var(--ink)}
+  .tg small{color:var(--mute);font-size:12px}
+  .tg[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
+  .tg.top{font-weight:700}
+  .tg.add{border-style:dashed;color:var(--acc)}
+  .tsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tsel:empty{display:none}
+  .tsel .tg{background:var(--accsoft);border-color:var(--acc);margin:0}
+  </style>
+
+  <section class="card">
     <h2>搭配樂器 <small>可複選</small></h2>
     <div class="chips" id="support"></div>
   </section>
@@ -238,6 +263,98 @@ const SCENE=[
  ['sEnd','結尾',[['最後漸弱淡出','fading out softly at the end'],['最後回到主旋律','returning to the main theme at the end'],['以餘音和弦結束','ending on a lingering chord'],['最後只剩鋼琴','ending with piano alone'],['最後只剩雨聲','ending with only the sound of rain']]]
 ];
 const SCN=SCENE.map(x=>x[0]);
+
+/* Suno 標籤庫：每項 "English|中文"，以 ; 分隔 */
+const P=s=>s.split(';').map(x=>x.split('|'));
+const TAGS={
+ g:{name:'曲風',top:P('Neoclassical|新古典;Pop|流行;Rock|搖滾;Cinematic|電影配樂;Electronic|電子;Hip-hop|嘻哈;Folk|民謠;Ambient|氛圍;R&B|節奏藍調;Metal|金屬;Gospel|福音;Latin|拉丁;Jazz|爵士;Country|鄉村;Classical|古典;Lo-fi|Lo-fi;Punk|龐克;Reggae|雷鬼;Disco|迪斯可;Blues|藍調;Afrobeats|非洲節拍;World|世界音樂'),groups:[
+  ['流行 Pop','Dance pop|舞曲流行;Indie pop|獨立流行;Synth pop|合成器流行;K-pop|韓國流行;J-pop|日本流行;Anime|動漫;Dream pop|夢幻流行;Bedroom pop|臥室流行'],
+  ['搖滾 Rock','Pop rock|流行搖滾;Alternative rock|另類搖滾;Hard rock|硬式搖滾;Indie rock|獨立搖滾;Grunge|垃圾搖滾;Soft rock|軟式搖滾;Classic rock|經典搖滾;Psychedelic rock|迷幻搖滾;Garage rock|車庫搖滾'],
+  ['電影配樂 Cinematic','Orchestral|管弦樂;Epic|史詩;Musical theatre|音樂劇;Soundtrack|原聲配樂;Trailer|預告片;Medieval|中世紀'],
+  ['電子 Electronic','House|浩室;EDM|電子舞曲;Industrial|工業;Breakbeat|碎拍;Electro|電氣;Techno|鐵克諾;Deep house|深浩室;Synthwave|合成器浪潮;Dubstep|迴響貝斯;UK garage|英式車庫'],
+  ['嘻哈 Hip-hop','Rap|饒舌;Trap|陷阱;Boom bap|老派嘻哈;Melodic rap|旋律饒舌;Pop rap|流行饒舌;Phonk|Phonk;Drill|Drill;G-funk|西岸放克'],
+  ['民謠 Folk','Acoustic|原聲;Folk rock|民謠搖滾;Indie folk|獨立民謠;Chanson|香頌;Singer-songwriter|創作歌手;Polka|波卡'],
+  ['氛圍 Ambient','Drone|持續音;Downtempo|慢拍;Meditation|冥想;Nature sounds|大自然聲音'],
+  ['節奏藍調 R&B','Soul|靈魂;Funk|放克;Alternative R&B|另類節奏藍調;Neo-soul|新靈魂'],
+  ['金屬 Metal','Heavy metal|重金屬;Nu metal|新金屬;Metalcore|金屬核;Symphonic metal|交響金屬;Death metal|死亡金屬;Power metal|力量金屬'],
+  ['福音 Gospel','Worship|敬拜;Christian|基督教音樂;Hymns|聖詩'],
+  ['拉丁 Latin','Dembow|登博;Latin pop|拉丁流行;Reggaeton|雷鬼動;Cumbia|昆比亞;Brazilian funk|巴西放克;Flamenco|佛朗明哥;Corridos|墨西哥敘事曲;Sertanejo|巴西鄉村;Bossa nova|巴薩諾瓦;Salsa|騷莎'],
+  ['爵士 Jazz','Swing|搖擺;Lounge|沙發音樂;Smooth jazz|輕爵士;Jazz fusion|融合爵士'],
+  ['鄉村 Country','Country rock|鄉村搖滾;Country pop|鄉村流行;Honky-tonk|酒館鄉村;Americana|美式根源;Bluegrass|藍草'],
+  ['古典 Classical','March|進行曲;Waltz|圓舞曲;Opera|歌劇;Neoclassical|新古典;Baroque|巴洛克'],
+  ['Lo-fi','Lo-fi hip hop|Lo-fi 嘻哈;Chillhop|放鬆嘻哈;Lo-fi jazz|Lo-fi 爵士'],
+  ['龐克 Punk','Emo|情緒搖滾;Pop punk|流行龐克;Post-punk|後龐克;Post-hardcore|後硬核'],
+  ['雷鬼 Reggae','Dub|迴響雷鬼;Dancehall|舞廳雷鬼;Ska|斯卡;Roots reggae|根源雷鬼'],
+  ['迪斯可 Disco','Nu-disco|新迪斯可;Disco house|迪斯可浩室;Italo disco|義式迪斯可'],
+  ['藍調 Blues','Blues rock|藍調搖滾;Delta blues|三角洲藍調;Chicago blues|芝加哥藍調'],
+  ['非洲節拍 Afrobeats','Afro pop|非洲流行;Amapiano|阿馬皮亞諾;Highlife|高調音樂;Afro house|非洲浩室'],
+  ['世界音樂 World','Arabic|阿拉伯;Turkish|土耳其;Bollywood|寶萊塢;Balkan|巴爾幹;Dangdut|當杜;Celtic|凱爾特;Schlager|德式流行']]},
+ l:{name:'主題',top:P('Love|愛情;Breakup|分手;Motivation|激勵;Party|派對;Family|家庭;Hard times|艱難時刻;Faith|信仰;Life|人生;Funny|趣味;Occasions & seasons|節日與季節'),groups:[
+  ['愛情 Love','Crush|暗戀;New love|新戀情;In love|熱戀;Soulmate|靈魂伴侶;Forever love|永恆的愛;Toxic love|有毒的愛;Long distance|遠距離;Self-love|愛自己'],
+  ['分手 Breakup','Heartbreak|心碎;Betrayal|背叛;Jealousy|嫉妒;My ex|前任;Missing you|想念你;Revenge|報復;Second chances|再給一次機會;Moving on|放下前進'],
+  ['激勵 Motivation','Chasing dreams|追夢;Hustle|努力打拚;Never give up|永不放棄;Finish line|終點線;Comeback|東山再起;Winning|勝利;Confidence|自信'],
+  ['派對 Party','Dancing|跳舞;Celebrating|慶祝;Young & wild|年輕狂野;Late nights|深夜'],
+  ['家庭 Family','Mom|媽媽;Dad|爸爸;Kids|孩子;Bedtime story|床邊故事;Pets|寵物;Best friends|好朋友'],
+  ['艱難時刻 Hard times','Overthinking|想太多;Loneliness|孤獨;Grief|哀傷;In memory of|紀念;Healing|療癒'],
+  ['人生 Life','Finding myself|找到自己;Better days|更好的日子;Life is good|人生美好;Growing up|成長;Getting older|漸漸變老;Good old days|美好的舊時光;Hometown|家鄉'],
+  ['趣味 Funny','Diss track|嗆聲歌;Silly|搞笑;Characters & fandom|角色與粉絲'],
+  ['信仰 Faith','Prayer|禱告;Blessings|祝福;Hope|希望;Grateful|感恩'],
+  ['節日與季節 Occasions & seasons','Birthday|生日;Wedding|婚禮;Hanukkah|光明節;Christmas|聖誕節;New Year|新年;Autumn|秋天;Winter|冬天']]},
+ i:{name:'樂器',top:P('Piano|鋼琴;Guitar|吉他;Drums|鼓;Bass|貝斯;Synth|合成器;Handclaps|拍手;Strings|弦樂;Violin|小提琴;Saxophone|薩克斯風;Cello|大提琴;Trumpet|小號;Flute|長笛;Organ|管風琴;Harmonica|口琴;Clarinet|單簧管'),groups:[
+  ['鋼琴 Piano','Soft piano|柔和鋼琴;Electric piano|電鋼琴;Grand piano|平台鋼琴;Upright piano|直立式鋼琴;Toy piano|玩具鋼琴;Harpsichord|大鍵琴'],
+  ['吉他 Guitar','Acoustic guitar|木吉他;Electric guitar|電吉他;Distorted guitar|破音吉他;Classical guitar|古典吉他;Steel guitar|滑音吉他;Ukulele|烏克麗麗;Banjo|斑鳩琴'],
+  ['鼓 Drums','Drum kit|爵士鼓組;Hi-hats|腳踏鈸;Drum machine|鼓機;Timpani|定音鼓;Taiko drums|太鼓;Log drums|木鼓;Marching drums|行進鼓'],
+  ['貝斯 Bass','Sub bass|超低音貝斯;Bass guitar|電貝斯;Synth bass|合成器貝斯;808 bass|808 貝斯;Upright bass|低音提琴'],
+  ['合成器 Synth','Synth pad|合成器鋪底;Arpeggio synth|琶音合成器;Synth pluck|撥奏合成器;Analog synth|類比合成器;Synth lead|主奏合成器;Turntables|唱盤刷碟;16-bit synth|16 位元合成器'],
+  ['弦樂 Strings','Orchestral strings|管弦樂弦樂;Orchestra|管弦樂團;Fiddle|民謠小提琴;Harp|豎琴;String quartet|弦樂四重奏'],
+  ['薩克斯風 Saxophone','Tenor sax|次中音薩克斯風;Baritone sax|上低音薩克斯風;Alto sax|中音薩克斯風'],
+  ['長笛 Flute','Bansuri|印度竹笛;Pan flute|排笛;Piccolo|短笛;Concert flute|音樂會長笛'],
+  ['銅管 Brass','Muted trumpet|弱音小號;Trombone|長號;French horn|法國號;Tuba|低音號;Horn section|銅管組'],
+  ['打擊樂 Percussion','Shaker|沙鈴;Tambourine|鈴鼓;Congas|康加鼓;Cowbell|牛鈴;Bongos|邦哥鼓;Steel drums|鋼鼓;Handpan|手碟'],
+  ['鍵鈴類 Bells','Marimba|馬林巴木琴;Glockenspiel|鐵琴;Music box|音樂盒;Chimes|管鐘;Sleigh bells|雪橇鈴;Kalimba|卡林巴'],
+  ['世界樂器 World','Accordion|手風琴;Tabla|塔布拉鼓;Harmonium|簧風琴;Oud|烏德琴;Dhol|多爾鼓;Sitar|西塔琴;Guzheng|古箏;Erhu|二胡;Bagpipes|風笛']]}
+};
+Object.values(TAGS).forEach(t=>t.groups=t.groups.map(([h,s])=>[h,P(s)]));
+const TKEY='suno-instrumental-mytags-v1';let myTags={g:[],l:[],i:[]};
+try{const m=JSON.parse(localStorage.getItem(TKEY)||'{}');['g','l','i'].forEach(k=>{if(Array.isArray(m[k]))myTags[k]=m[k]})}catch(e){}
+const saveMy=()=>{try{localStorage.setItem(TKEY,JSON.stringify(myTags))}catch(e){toast('此環境無法儲存自訂標籤')}};
+let tagTab='g',tagPick={g:[],l:[],i:[]};
+const zhOf=(k,en)=>{const t=TAGS[k];for(const [e,z] of [...t.top,...t.groups.flatMap(g=>g[1]),...myTags[k]])if(e===en)return z;return en};
+const chip=(k,[e,z],cls='')=>`<button class="tg ${cls}" data-tk="${k}" data-te="${esc(e)}" aria-pressed="${tagPick[k].includes(e)}">${esc(z)}${z!==e?` <small>${esc(e)}</small>`:''}</button>`;
+function renderTags(){
+  $('tagTabs').innerHTML=Object.entries(TAGS).map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tagTab}">${t.name}${tagPick[k].length?' · '+tagPick[k].length:''}</button>`).join('');
+  const q=$('tagQ').value.trim().toLowerCase(),t=TAGS[tagTab];
+  const hit=([e,z])=>!q||e.toLowerCase().includes(q)||z.toLowerCase().includes(q);
+  let html='';
+  if(myTags[tagTab].length){const m=myTags[tagTab].filter(hit);if(m.length)html+='<h4>我的標籤</h4>'+m.map(x=>chip(tagTab,x)).join('')}
+  const top=t.top.filter(hit);if(top.length)html+=(q?'<h4>主分類</h4>':'')+top.map(x=>chip(tagTab,x,'top')).join('');
+  t.groups.forEach(([h,list])=>{const l=list.filter(hit);if(l.length)html+=`<h4>${esc(h)}</h4>`+l.map(x=>chip(tagTab,x)).join('')});
+  const all=[...t.top,...t.groups.flatMap(g=>g[1]),...myTags[tagTab]];
+  if(q&&!all.some(([e,z])=>e.toLowerCase()===q||z.toLowerCase()===q))html=`<button class="tg add" id="tagAdd">＋ 新增「${esc($('tagQ').value.trim())}」</button>`+html;
+  $('tagList').innerHTML=html||'<p class="empty">找不到符合的標籤。</p>';
+  const sel=['g','l','i'].flatMap(k=>tagPick[k].map(e=>`<button class="tg" data-tdel="${k}" data-te="${esc(e)}">${esc(zhOf(k,e))} ✕</button>`));
+  $('tagSel').innerHTML=sel.join('');
+  const n=sel.length;$('tagCount').textContent=n?'已選 '+n+' 個':'可複選';
+}
+async function addTag(){
+  const raw=$('tagQ').value.trim();if(!raw)return;
+  let en=raw,zh=raw;
+  if(HAS_ZH.test(raw)){const r=await toEnglish(raw,'desc');en=(r.en||'').split(',')[0].trim();if(!en||HAS_ZH.test(en)){toast('無法轉成英文，請改用英文輸入');return}}
+  else zh=raw;
+  myTags[tagTab].unshift([en,zh]);saveMy();
+  if(!tagPick[tagTab].includes(en))tagPick[tagTab].push(en);
+  $('tagQ').value='';renderTags();render();toast('已新增並選取：'+zh);
+}
+$('tagQ').addEventListener('input',()=>{renderTags();$('tagList').scrollTop=0});
+$('tagQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if($('tagAdd'))addTag()}});
+$('tagList').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='tagAdd'){addTag();return}
+  const k=b.dataset.tk,en=b.dataset.te,a=tagPick[k],i=a.indexOf(en);
+  i<0?a.push(en):a.splice(i,1);renderTags();render();
+});
+$('tagTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tagTab=b.dataset.tab;$('tagQ').value='';renderTags();$('tagList').scrollTop=0}});
+$('tagSel').addEventListener('click',e=>{const b=e.target.closest('[data-tdel]');if(!b)return;const a=tagPick[b.dataset.tdel];a.splice(a.indexOf(b.dataset.te),1);renderTags();render()});
 $('sceneSel').innerHTML=SCENE.map(([id,lab,opts])=>`<div><label class="f" for="${id}" style="font-weight:500">${lab}</label><select id="${id}"><option value="">不指定</option>${opts.map(([z,e])=>`<option value="${esc(e)}">${z}</option>`).join('')}</select></div>`).join('');
 function scenePick(){const zh=[],en=[];SCN.forEach(id=>{const s=$(id);if(s.value){zh.push(s.options[s.selectedIndex].text);en.push(s.value)}});return {zh,en}}
 function sceneShow(){const {zh}=scenePick();$('zhPreview').textContent=zh.length?'目前畫面：'+zh.join('，'):'尚未選擇，可從下拉選單挑選，或在下方自由輸入。'}
@@ -252,12 +369,12 @@ $('vu').innerHTML=Array.from({length:28},(_,i)=>`<i style="height:${Math.round(6
 
 const SEL=[...MAIN,...ADV].map(x=>x[0]);
 const checked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(b=>b.value);
-const state=()=>{const s={};SEL.forEach(id=>s[id]=$(id).value);s.sup=checked('support');s.exc=checked('excl');s.excMore=$('exclMore').value;s.extra=$('extra').value;s.weird=$('weird').value;s.infl=$('infl').value;s.struct=(document.querySelector('input[name=st]:checked')||{}).value||'';return s};
+const state=()=>{const s={};SEL.forEach(id=>s[id]=$(id).value);s.sup=checked('support');s.exc=checked('excl');s.excMore=$('exclMore').value;s.extra=$('extra').value;s.weird=$('weird').value;s.infl=$('infl').value;s.struct=(document.querySelector('input[name=st]:checked')||{}).value||'';s.tags={g:[...tagPick.g],l:[...tagPick.l],i:[...tagPick.i]};return s};
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 
 function render(){
   const s=state();
-  const parts=[s.genre,s.era,s.lead+' lead',s.sup.length?'accompanied by '+list(s.sup):'solo-focused arrangement',s.mood,s.tempo,s.key,s.meter,s.duration,s.arrangement,'evoking '+s.scene,s.production,s.ending,s.extra.trim().replace(/[.,\s]+$/,''),'instrumental only, no vocals'];
+  const parts=[s.genre,...s.tags.g.map(x=>x.toLowerCase()),s.era,s.lead+' lead',s.sup.length?'accompanied by '+list(s.sup):'solo-focused arrangement',s.tags.i.length?'featuring '+list(s.tags.i.map(x=>x.toLowerCase())):'',s.tags.l.length?'inspired by themes of '+list(s.tags.l.map(x=>x.toLowerCase())):'',s.mood,s.tempo,s.key,s.meter,s.duration,s.arrangement,'evoking '+s.scene,s.production,s.ending,s.extra.trim().replace(/[.,\s]+$/,''),'instrumental only, no vocals'];
   const txt=parts.filter(Boolean).join(', ')+'.';
   $('out').textContent=txt;
   const n=txt.length;$('mLenC').textContent=n;
@@ -281,6 +398,7 @@ function apply(s){
   if(s.extra!==undefined)$('extra').value=s.extra;
   if(s.weird)$('weird').value=s.weird;if(s.infl)$('infl').value=s.infl;
   if(s.struct!==undefined)document.querySelectorAll('input[name=st]').forEach(r=>r.checked=r.value===s.struct);
+  const t=s.tags||{};tagPick={g:[...(t.g||[])],l:[...(t.l||[])],i:[...(t.i||[])]};renderTags();
   render();
 }
 const DEFAULT=state();
@@ -417,7 +535,7 @@ $('rand').onclick=()=>{SEL.forEach(id=>{const s=$(id);s.selectedIndex=Math.floor
 $('reset').onclick=()=>{apply(DEFAULT);$('zh').value='';SCN.forEach(id=>$(id).value='');sceneShow();toast('已恢復預設')};
 $('save').onclick=()=>{favs.unshift({name:$('pname').value.trim()||'未命名設定 '+(favs.length+1),state:state()});persist();renderFavs();$('pname').value='';toast('已收藏')};
 
-render();renderFavs();
+renderTags();render();renderFavs();
 }
 </script>
 </body>
