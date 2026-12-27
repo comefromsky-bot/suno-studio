@@ -96,6 +96,8 @@ textarea{min-height:84px;resize:vertical;line-height:1.55}
   </section>
   <style>
   .pkw{margin-top:16px}
+  .desc{font-size:13px;color:var(--mute);margin:6px 2px 0;line-height:1.5}
+  .desc:empty{display:none}
   .pk{display:flex;flex-wrap:wrap;gap:8px}
   .pk input{flex:1 1 180px}
   .pk select{flex:1 1 220px}
@@ -341,10 +343,220 @@ async function addCustom(k){
 $('sceneSel').innerHTML=SCENE.map(([id,lab,opts])=>`<div><label class="f" for="${id}" style="font-weight:500">${lab}</label><select id="${id}"><option value="">不指定</option>${opts.map(([z,e])=>`<option value="${esc(e)}">${z}</option>`).join('')}</select></div>`).join('');
 function scenePick(){const zh=[],en=[];SCN.forEach(id=>{const s=$(id);if(s.value){zh.push(s.options[s.selectedIndex].text);en.push(s.value)}});return {zh,en}}
 function sceneShow(){const {zh}=scenePick();$('zhPreview').textContent=zh.length?'目前畫面：'+zh.join('，'):'尚未選擇，可從下拉選單挑選，或在下方自由輸入。'}
+/* 選項說明：每行「英文值|說明」 */
+const DL=t=>Object.fromEntries(t.trim().split('\n').map(l=>{const i=l.indexOf('|');return [l.slice(0,i).trim(),l.slice(i+1).trim()]}));
+const DESC={
+genre:DL(`
+cinematic neoclassical|以古典樂器與和聲為基礎，加入電影配樂的情緒張力，優美又有畫面感。
+Japanese ambient|日本環境音樂風格，音符稀疏、留白多，安靜而有空間感，適合沉澱心情。
+acoustic folk|以木吉他為主的民謠，樸實溫暖，像在戶外或客廳裡輕鬆彈奏。
+modern classical|現代作曲家的古典樂，常用鋼琴與弦樂，簡約重複、情感細膩。
+lo-fi chillhop|帶有黑膠雜音與慵懶鼓點的放鬆節拍，讀書工作時最常見的背景音樂。
+jazz|爵士樂，和弦豐富、節奏帶搖擺感與即興味道，輕鬆又有質感。
+bossa nova|源自巴西的輕柔曲風，尼龍弦吉他配上低語般的節奏，悠閒又帶海風感。
+orchestral soundtrack|完整管弦樂團編制的電影配樂，氣勢磅礡、層次豐富。
+ambient electronic|以合成器鋪陳的電子氛圍音樂，聲音綿長流動，像漂浮在空氣中。
+indie pop instrumental|獨立流行的純音樂版，旋律清新好記，帶點文青的隨性感。
+post-rock|後搖滾，吉他層層堆疊，從安靜慢慢推向壯闊爆發，情緒張力強。
+new age|新世紀音樂，柔和的鋼琴、合成器與自然聲響，常用於冥想與放鬆。
+city pop instrumental|80 年代日本都會流行，明亮的電鋼琴與律動貝斯，帶夜晚城市的浪漫感。
+minimalist piano|極簡鋼琴，用少少的音符重複與變化，安靜、乾淨、引人沉思。
+chamber music|室內樂，少數幾把樂器（如弦樂四重奏）的細膩合奏，優雅而親密。
+Celtic folk|愛爾蘭、蘇格蘭一帶的傳統音樂，常有風笛、提琴、豎琴，帶田野與神話感。
+synthwave|合成器浪潮，模仿 80 年代電影與電玩的電子聲，霓虹般的復古未來感。
+epic trailer music|電影預告片式的史詩音樂，大鼓、銅管堆出音牆，張力十足。
+Chinese traditional fusion|古箏、二胡、笛子等中國傳統樂器結合現代編曲，東方韻味濃厚。
+neoclassical|新古典，用現代手法寫古典風格的音樂，優雅而容易親近。
+pop|流行，旋律好記、結構清楚，大眾最熟悉的音樂型態。
+rock|搖滾，以電吉他、貝斯、鼓為核心，有力量與衝勁。
+cinematic|電影配樂風格，重視畫面感與情緒起伏。
+electronic|電子音樂，以合成器和電腦製作的聲音為主。
+hip-hop|嘻哈，以節拍與律動為核心；純音樂時著重鼓組與取樣。
+folk|民謠，原聲樂器為主，質樸自然、貼近生活。
+ambient|氛圍音樂，淡化節奏與旋律，強調空間與聲音質地。
+r&b|節奏藍調，柔順的律動與豐富和聲，溫潤性感。
+metal|金屬，厚重失真吉他與快速鼓點，強烈而有爆發力。
+gospel|福音，源自教會音樂，溫暖振奮、和聲飽滿。
+latin|拉丁音樂，熱情的節奏與打擊樂，讓人想跟著擺動。
+country|鄉村，美國南方風味，木吉他、滑音吉他與班鳩琴。
+classical|古典音樂，以管弦樂與傳統曲式為基礎，結構嚴謹。
+lo-fi|低傳真，刻意保留雜音與粗糙感，懷舊又放鬆。
+punk|龐克，短而快、直接粗獷，充滿叛逆能量。
+reggae|雷鬼，牙買加的反拍節奏，悠閒搖擺。
+disco|迪斯可，70 年代舞廳的四拍節奏與弦樂，華麗歡樂。
+blues|藍調，源自美國黑人音樂，帶憂鬱的音階與吉他獨奏。
+afrobeats|非洲節拍，西非的律動與打擊樂，輕快有活力。
+world|世界音樂，融合各地的傳統樂器與音階。
+dance pop|適合跳舞的流行，節奏強勁明快。
+indie pop|獨立流行，清新隨性、帶個人風格。
+synth pop|以合成器為主的流行，帶 80 年代電子感。
+k-pop|韓國流行，製作精緻、段落變化多、節奏感強。
+j-pop|日本流行，旋律明亮豐富、常有轉調。
+anime|動漫配樂風格，熱血或青春感，旋律起伏大。
+dream pop|夢幻流行，大量殘響與朦朧音色，像在夢裡。
+bedroom pop|臥室流行，像在家錄製的親切粗糙感，溫柔隨興。
+pop rock|流行搖滾，搖滾樂器配上好記的旋律。
+alternative rock|另類搖滾，不走主流路線，較有個性與實驗性。
+hard rock|硬式搖滾，厚重吉他與強烈節奏。
+indie rock|獨立搖滾，吉他為主，直率帶點粗糙。
+grunge|垃圾搖滾，90 年代西雅圖風格，低沉失真、帶頹廢感。
+soft rock|軟式搖滾，溫和抒情、容易入耳。
+classic rock|經典搖滾，60–70 年代的吉他搖滾風格。
+psychedelic rock|迷幻搖滾，迴旋的效果器與長段即興，如幻似夢。
+garage rock|車庫搖滾，簡單粗獷，像在車庫裡練團。
+orchestral|管弦樂，弦樂、銅管、木管、打擊完整編制。
+epic|史詩，壯闊宏大、層層推進的氣勢。
+musical theatre|音樂劇風格，戲劇性強，像舞台上的一幕。
+soundtrack|原聲配樂，為畫面服務、情緒明確。
+trailer|預告片音樂，在短時間內堆出最大張力。
+medieval|中世紀，古樂器與教會調式，帶古老歐洲的氣息。
+house|浩室，四拍底鼓的舞曲，律動穩定。
+edm|電子舞曲，有明顯的鋪陳與爆發段（drop）。
+industrial|工業，金屬敲擊與機械噪音，冷硬陰暗。
+breakbeat|碎拍，切碎重組的鼓點，節奏跳躍。
+electro|電氣，機械感的鼓機與合成器。
+techno|鐵克諾，重複的電子節拍，冷調而催眠。
+deep house|深浩室，較慢較柔、帶爵士和弦的浩室。
+dubstep|迴響貝斯，沉重晃動的低音與半速節奏。
+uk garage|英式車庫，切分跳躍的節拍與溫暖的貝斯。
+rap|饒舌，以節拍為主；純音樂時就是饒舌伴奏的感覺。
+trap|陷阱，密集的腳踏鈸與沉重的 808 低音。
+boom bap|老派嘻哈，90 年代紮實的鼓點與爵士取樣。
+melodic rap|旋律饒舌的伴奏，節拍上帶更多旋律。
+pop rap|流行饒舌，輕快好記的嘻哈節奏。
+phonk|帶曼菲斯嘻哈取樣與牛鈴，陰暗有勁，常見於飆車影片。
+drill|鑽頭，滑動的低音與冷硬節奏，氣氛緊繃。
+g-funk|西岸放克，慵懶的合成器旋律與放克貝斯。
+acoustic|原聲，不插電的樂器演奏，自然純淨。
+folk rock|民謠搖滾，民謠旋律加上搖滾樂團編制。
+indie folk|獨立民謠，溫柔內省、帶文藝氣息。
+chanson|法式香頌，浪漫敘事，帶巴黎街頭的氣氛。
+singer-songwriter|創作歌手風格，吉他或鋼琴自彈，親密真誠。
+polka|波卡，東歐的輕快舞曲，手風琴配二拍節奏。
+drone|持續音，長時間延續的低音或和聲，冥想感強。
+downtempo|慢拍，放慢的電子節奏，慵懶放鬆。
+meditation|冥想，極緩慢、少變化，幫助靜心。
+nature sounds|大自然聲音，雨聲、風聲、鳥鳴等環境音。
+soul|靈魂，溫暖深情的黑人音樂，管樂與和聲豐富。
+funk|放克，強調貝斯與切分律動，讓人想跳舞。
+alternative r&b|另類節奏藍調，更重氛圍、更實驗的 R&B。
+neo-soul|新靈魂，融合爵士和弦的溫潤 R&B。
+heavy metal|重金屬，經典的失真吉他與力量感。
+nu metal|新金屬，融合嘻哈節奏的重型搖滾。
+metalcore|金屬核，金屬與硬核龐克結合，激烈爆發。
+symphonic metal|交響金屬，金屬樂團加上管弦樂，壯麗而戲劇化。
+death metal|死亡金屬，極度厚重快速、陰暗兇猛。
+power metal|力量金屬，快速高昂，像奇幻史詩。
+worship|敬拜音樂，溫暖上揚，帶感恩與仰望的情感。
+christian|當代基督教音樂，正向溫和。
+hymns|聖詩，傳統教會詩歌，和聲莊嚴。
+dembow|登博，多明尼加的強烈反覆節奏。
+latin pop|拉丁流行，熱情旋律結合流行製作。
+reggaeton|雷鬼動，拉丁音樂經典的「咚–嗒咚嗒」節奏。
+cumbia|昆比亞，哥倫比亞舞曲，輕快搖擺。
+brazilian funk|巴西放克，巴西街頭強烈的電子鼓點。
+flamenco|佛朗明哥，西班牙吉他快速撥奏與拍手，熱烈奔放。
+corridos|墨西哥敘事曲，吉他與手風琴的民間風格。
+sertanejo|巴西鄉村音樂，抒情易唱。
+salsa|騷莎，古巴、波多黎各的熱情舞曲，銅管與打擊樂。
+swing|搖擺爵士，大樂團的輕快搖擺節奏。
+lounge|沙發音樂，慵懶優雅的酒吧背景樂。
+smooth jazz|輕爵士，柔順好聽、不刺激。
+jazz fusion|融合爵士，爵士結合搖滾與放克，技巧性強。
+country rock|鄉村搖滾，鄉村旋律加上搖滾力度。
+country pop|鄉村流行，輕快易聽的鄉村風。
+honky-tonk|酒館鄉村，老式鄉村酒吧的鋼琴與滑音吉他。
+americana|美式根源，融合鄉村、民謠、藍調的質樸風格。
+bluegrass|藍草，班鳩琴與提琴的快速撥奏。
+march|進行曲，整齊有力的二拍節奏，莊嚴或振奮。
+waltz|圓舞曲，三拍的優雅舞曲。
+opera|歌劇風格，戲劇性強；純音樂時取其壯麗的樂團感。
+baroque|巴洛克，巴赫時代的大鍵琴與複音對位，精緻華麗。
+lo-fi hip hop|低傳真嘻哈，慵懶的鼓點與黑膠雜音。
+chillhop|放鬆嘻哈，爵士和弦配上輕柔節拍。
+lo-fi jazz|低傳真爵士，帶復古顆粒感的爵士小品。
+emo|情緒搖滾，情感強烈、帶傷感的吉他搖滾。
+pop punk|流行龐克，快速明亮、青春感十足。
+post-punk|後龐克，冷調低沉的貝斯與迴盪的吉他。
+post-hardcore|後硬核，激烈段落與旋律段落交替。
+dub|迴響雷鬼，大量回音與延遲效果，空間感強。
+dancehall|舞廳雷鬼，較快的電子雷鬼節奏。
+ska|斯卡，快速反拍與銅管，輕快熱鬧。
+roots reggae|根源雷鬼，傳統悠閒的雷鬼。
+nu-disco|新迪斯可，用現代製作手法做的迪斯可。
+disco house|迪斯可浩室，取樣迪斯可的浩室舞曲。
+italo disco|義式迪斯可，80 年代的合成器舞曲。
+blues rock|藍調搖滾，藍調吉他加上搖滾力度。
+delta blues|三角洲藍調，最原始的木吉他滑音藍調。
+chicago blues|芝加哥藍調，電吉他與口琴的城市藍調。
+afro pop|非洲流行，明亮輕快的非洲節奏。
+amapiano|南非浩室，木鼓般的低音與慵懶鋼琴。
+highlife|高調音樂，迦納的明亮吉他與銅管。
+afro house|非洲浩室，非洲打擊樂融入浩室節拍。
+arabic|阿拉伯風，烏德琴與中東音階。
+turkish|土耳其風，獨特的節奏與音階。
+bollywood|寶萊塢，印度電影音樂，華麗熱鬧。
+balkan|巴爾幹，東歐銅管與奇數拍，帶狂歡感。
+dangdut|當杜，印尼流行，帶印度與阿拉伯味。
+celtic|凱爾特，愛爾蘭、蘇格蘭的傳統音樂。
+schlager|德式流行，輕快通俗的德語流行風。
+`),
+mood:DL(`
+warm and peaceful|像午後陽光，讓人放鬆安心。
+bright and uplifting|旋律上揚、節奏輕盈，帶來好心情。
+nostalgic and bittersweet|想起過去的溫柔，也帶一點感傷。
+melancholic and introspective|低沉安靜，適合獨處思考。
+dreamy and ethereal|朦朧飄渺，像漂浮在雲裡。
+romantic and tender|溫柔細膩，帶戀愛般的心動。
+hopeful and inspiring|慢慢積累力量，讓人想往前走。
+mysterious and atmospheric|帶未知感與懸疑，引人好奇。
+playful and cheerful|輕快跳躍，帶點可愛與幽默。
+deeply emotional|情感濃烈，容易觸動人心。
+calm and meditative|極度平穩，幫助呼吸放慢、內心安定。
+epic and triumphant|氣勢磅礡，像勝利或抵達終點的時刻。
+`),
+scene:DL(`
+a quiet evening alone|安靜私密，適合放空或寫日記。
+a scenic travel film|開闊輕快，搭配風景移動的畫面。
+a peaceful morning cafe|輕鬆舒適，帶咖啡香和低聲交談的氣氛。
+a nostalgic photo slideshow|溫柔懷舊，適合回憶影片。
+a rainy night in Kyoto|東方韻味加上雨夜的濕潤寧靜。
+a slow walk through an old Japanese town|悠閒的步調，木造街道的懷舊感。
+a beautiful sunrise|從暗到亮慢慢展開，充滿新生感。
+a relaxing study session|穩定不搶戲，幫助專注。
+a cinematic nature documentary|遼闊壯麗，配合山川與動物的畫面。
+a peaceful train journey|規律的前進感與窗外流動的風景。
+a starry night sky|靜謐遼闊，帶一點浪漫與渺小感。
+a seaside drive at sunset|輕鬆愉快，暖色調的自由感。
+a misty mountain temple|清幽空靈，帶禪意與東方色彩。
+an adventurous journey of exploration|好奇、前進，帶一點未知的刺激。
+an intense, exhilarating rush of excitement|能量飽滿、節奏強烈，熱血沸騰。
+a flight through outer space|遼闊漂浮，帶科幻感與無重力的想像。
+a sea voyage to a faraway exotic land|遠方、海風與異國色彩，充滿期待。
+an early morning walk|清新輕快，空氣涼爽、心情舒展。
+the discovery of a new world|驚奇與壯闊，像眼前豁然開朗的那一刻。
+`),
+arrangement:DL(`
+a memorable flowing melody with gradual emotional development|主旋律清楚好記，情緒隨著曲子慢慢加深。
+a simple repeating melodic motif with subtle variations|同一段旋律反覆出現、每次稍作變化，適合長時間聆聽。
+delicate melodies with spacious pauses|音符之間保留空隙，讓聲音有呼吸感。
+a gentle build toward an emotional climax|從單薄開始，樂器一層層加入，最後達到情緒高點。
+light rhythmic movement and playful melodic phrases|節奏輕快、樂句跳躍，帶來活潑感。
+minimal arrangement with intimate dynamics|樂器很少，靠輕重變化來表達情感。
+`),
+production:DL(`
+warm natural acoustic sound, intimate recording|像樂手就在身邊演奏，聽得到細微的觸鍵與呼吸。
+clean studio sound, balanced mix|清楚平衡、沒有多餘雜音，現代標準的製作。
+spacious cinematic reverb, wide stereo image|聲音帶大空間的回音，像在音樂廳或電影院裡。
+vintage analog warmth, soft tape texture|帶一點顆粒與柔化，像老唱片、舊錄音帶的懷舊質感。
+delicate dynamics, detailed high-fidelity sound|保留極輕到極強的變化，細節豐富，適合戴好耳機聆聽。
+`)
+};
+function showDesc(){Object.keys(DESC).forEach(id=>{const el=$('d-'+id);if(!el)return;const v=$(id).value;el.textContent=DESC[id][v]||DESC[id][v.toLowerCase()]||''})}
 const EXTRA={genre:'g',lead:'i'};
 const optG=(label,list)=>`<optgroup label="${esc(label)}">${list.map(([e,z])=>`<option value="${esc(e.toLowerCase())}">${esc(z)}${z!==e?'（'+esc(e)+'）':''}</option>`).join('')}</optgroup>`;
 const selHTML=([id,lab,opts])=>{const opt=opts.map(([v,t])=>`<option value="${esc(v)}">${t}</option>`).join('');const k=EXTRA[id];
-  return `<div><label class="f" for="${id}">${lab}</label><select id="${id}">${k?`<optgroup label="常用">${opt}</optgroup>`+optG('Suno 主分類',TAGS[k].top)+TAGS[k].groups.map(([h,l])=>optG(h,l)).join(''):opt}</select></div>`};
+  return `<div><label class="f" for="${id}">${lab}</label><select id="${id}">${k?`<optgroup label="常用">${opt}</optgroup>`+optG('Suno 主分類',TAGS[k].top)+TAGS[k].groups.map(([h,l])=>optG(h,l)).join(''):opt}</select>${DESC[id]?`<p class="desc" id="d-${id}"></p>`:''}</div>`};
 $('mainSel').innerHTML=MAIN.map(selHTML).join('');
 $('advSel').innerHTML=ADV.map(selHTML).join('');
 $('excl').innerHTML=EXC.map(([v,t,c])=>`<label><input type="checkbox" value="${esc(v)}"${c?' checked':''}>${t}</label>`).join('');
@@ -358,6 +570,7 @@ const state=()=>{const s={};SEL.forEach(id=>s[id]=$(id).value);s.sup=[...tagPick
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 
 function render(){
+  showDesc();
   const s=state();
   const parts=[s.genre,...s.tags.g.map(x=>x.toLowerCase()),s.era,s.lead+' lead',s.sup.length?'accompanied by '+list(s.sup.map(x=>x.toLowerCase())):'solo-focused arrangement',s.tags.l.length?'inspired by themes of '+list(s.tags.l.map(x=>x.toLowerCase())):'',s.mood,s.tempo,s.key,s.meter,s.duration,s.arrangement,'evoking '+s.scene,s.production,s.ending,s.extra.trim().replace(/[.,\s]+$/,''),'instrumental only, no vocals'];
   const txt=parts.filter(Boolean).join(', ')+'.';
